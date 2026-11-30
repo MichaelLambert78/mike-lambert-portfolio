@@ -36,6 +36,10 @@
 
 set -Eeuo pipefail
 
+# Until the live site is touched, any unexpected failure just stops with a
+# message (later on, a fuller handler takes over and puts the old site back).
+trap 'printf "\nSTOPPED: unexpected error on line %s (see above). Nothing on the server was changed.\n" "$LINENO" >&2' ERR
+
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="${PORTFOLIO_REPO_DIR:-$(cd "$SCRIPT_DIR/.." && pwd)}"
 
@@ -132,7 +136,7 @@ DIST="$WORK/selfhost-dist"
 grep -q "Known State" "$DIST/index.html" || fail "the built page looks wrong (no 'Known State'). Nothing on the server was touched."
 STAMP=$(date +%Y%m%d-%H%M%S)
 printf 'commit %s\npr %s\nbuilt %s\n' "$(git rev-parse origin/main)" "$PR" "$STAMP" >"$DIST/version.txt"
-find "$DIST" -type f | sed "s|^$DIST/||" | sort >"$WORK/new-files.txt"
+find "$DIST" -type f | sed "s|^$DIST/||" | LC_ALL=C sort >"$WORK/new-files.txt"
 echo "Built $(wc -l <"$WORK/new-files.txt") files ($(du -sh "$DIST" | cut -f1))."
 
 # --- 3. Find the live site on the server ---------------------------------
@@ -171,12 +175,14 @@ IFS='|' read -r _ LIVE OWNER <<<"$info"
 echo "Web folder: $WEBROOT   Owner: $OWNER   Live version now: $LIVE"
 
 # What changes? Compare file lists (hashed asset names change every build).
-"${SSH[@]}" "$PROXMOX" "pct exec $CT -- bash -c 'cd $WEBROOT && find . -type f | sed \"s|^\\./||\" | sort'" >"$WORK/live-files.txt"
-added=$(comm -13 "$WORK/live-files.txt" "$WORK/new-files.txt" | wc -l)
-preserved=$(cd "$WORK" && comm -23 live-files.txt new-files.txt | while read -r f; do
+# Both lists are sorted here in the C locale, so this computer's and the
+# container's different locales can't disagree about the order.
+"${SSH[@]}" "$PROXMOX" "pct exec $CT -- bash -c 'cd $WEBROOT && find . -type f | sed \"s|^\\./||\"'" | LC_ALL=C sort >"$WORK/live-files.txt"
+added=$(LC_ALL=C comm -13 "$WORK/live-files.txt" "$WORK/new-files.txt" | wc -l)
+preserved=$(cd "$WORK" && LC_ALL=C comm -23 live-files.txt new-files.txt | while read -r f; do
   # shellcheck disable=SC2053
   [[ "$f" == $PRESERVE_GLOB ]] && echo "$f"; done || true)
-dropped=$(comm -23 "$WORK/live-files.txt" "$WORK/new-files.txt" | while read -r f; do
+dropped=$(LC_ALL=C comm -23 "$WORK/live-files.txt" "$WORK/new-files.txt" | while read -r f; do
   # shellcheck disable=SC2053
   [[ "$f" == $PRESERVE_GLOB ]] || echo "$f"; done || true)
 same_index=no
