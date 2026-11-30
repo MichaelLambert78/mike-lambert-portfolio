@@ -68,6 +68,8 @@ test("emits the production brand assets", async () => {
     "../dist/client/brand/ml-favicon-32.png",
     "../dist/client/brand/ml-apple-touch-icon.png",
     "../dist/client/fonts/space-grotesk-latin-var.woff2",
+    "../dist/client/questbound/old-road.webp",
+    "../dist/client/questbound/exploration.webp",
   ];
 
   await Promise.all(

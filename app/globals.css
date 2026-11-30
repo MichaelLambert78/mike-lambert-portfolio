@@ -291,8 +291,12 @@ h1, h2, h3 { font-family: var(--display); color: var(--ink); font-weight: 600; }
 .qbx-logo { font-family: var(--mono); letter-spacing: .2em; font-weight: 600; }
 .qbx-nav { display: flex; gap: 12px; color: var(--qb-muted); }
 .qbx-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 14px; }
-.qbx-art { min-height: 240px; border-radius: 10px; border: 1px solid var(--qb-line); display: flex; align-items: flex-end; padding: 12px; font-family: var(--mono); letter-spacing: .12em; font-size: 11px;
-  background: linear-gradient(180deg, #3b3550 0%, #6b4a52 38%, #c9804f 52%, #4a3a4a 60%, #1e1c27 100%); }
+.qbx-art { position: relative; margin: 0; height: 120px; border-radius: 10px; border: 1px solid var(--qb-line); overflow: hidden; background: #1e1c27; }
+.qbx-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.qbx-art figcaption { position: absolute; left: 10px; bottom: 8px; font-family: var(--mono); letter-spacing: .14em; font-size: 10px; color: var(--qb-ink); background: rgba(16, 14, 22, .72); padding: 3px 7px; border-radius: 4px; }
+.qbx-scenes { display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: 1fr 1fr; gap: 8px; }
+.qbx-scenes .qbx-art { height: auto; min-height: 110px; }
+.qbx-scenes .qbx-art:first-child { grid-row: span 2; }
 .qbx-story { background: var(--qb-panel); border: 1px solid var(--qb-line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
 .qbx-story p { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 14px; line-height: 1.5; }
 .qbx-choice { font-family: var(--mono); color: var(--qb-gold); }
@@ -333,7 +337,7 @@ h1, h2, h3 { font-family: var(--display); color: var(--ink); font-weight: 600; }
 .qbx-map span.gold { color: var(--qb-gold); border-color: #6b5426; }
 .qbx-map i { font-style: normal; color: var(--qb-muted); }
 .qbx.is-large { font-size: 13px; padding: 22px; }
-.qbx.is-large .qbx-art { min-height: 320px; }
+.qbx.is-large .qbx-art { height: 300px; }
 .qbx.is-large .qbx-story p { font-size: 16px; }
 
 .hero-stage > .app-mock.is-large { max-width: 1040px; }

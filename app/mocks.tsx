@@ -176,14 +176,37 @@ export function JobWatchExplorer() {
 
 /* ---------------- Questbound (dark plum, gold, serif) ---------------- */
 
+const questboundScenes = [
+  { src: "/questbound/exploration.webp", w: 1000, h: 667, label: "EXPLORE" },
+  { src: "/questbound/combat.webp", w: 1000, h: 563, label: "FIGHT" },
+  { src: "/questbound/magic.webp", w: 1000, h: 563, label: "CAST" },
+];
+
+export function QuestboundWorld() {
+  return (
+    <div className="qbx app-mock" aria-label="Questbound scene artwork">
+      <div className="qbx-top"><span className="qbx-logo">QUESTBOUND</span><span className="qbx-nav"><span>Scenes</span></span></div>
+      <div className="qbx-scenes">
+        {questboundScenes.map((scene) => (
+          <figure className="qbx-art" key={scene.src}>
+            <img src={scene.src} alt={`Questbound ${scene.label.toLowerCase()} scene`} loading="lazy" width={scene.w} height={scene.h} />
+            <figcaption>{scene.label}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function QuestboundPlay({ large }: { large: boolean }) {
   return (
     <div className={`qbx app-mock${large ? " is-large" : ""}`} aria-hidden="true">
       <div className="qbx-top"><span className="qbx-logo">QUESTBOUND</span><span className="qbx-nav"><span>My heroes</span><span>Sign out</span></span></div>
+      <figure className="qbx-art">
+        <img src="/questbound/old-road.webp" alt="" loading="lazy" width={1400} height={467} />
+        <figcaption>THE OLD ROAD</figcaption>
+      </figure>
       <div className="qbx-grid">
-        {large && (
-          <div className="qbx-art"><span>THE OLD ROAD · DUSK · FOG</span></div>
-        )}
         <div className="qbx-story">
           <small className="qbx-kicker">A TEXT ADVENTURE WITH REAL DICE</small>
           <p>A signpost points two ways. One of them is lying. The fog does not say which.</p>
