@@ -240,6 +240,7 @@ footer { width: min(1240px, calc(100% - 64px)); margin: 0 auto; padding: 90px 0 
 footer h2 { margin: 15px 0 0; font-weight: 600; font-size: clamp(38px, 5vw, 64px); line-height: 1.02; letter-spacing: -.05em; }
 .footer-note { justify-self: end; max-width: 390px; }
 .footer-note p { margin: 0 0 25px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+.footer-links { display: grid; gap: 12px; justify-items: start; }
 .footer-note a { display: inline-flex; align-items: center; gap: 8px; color: #c2ccd6; font: 600 12px var(--mono); }
 .footer-note a svg { color: var(--coral); }
 
@@ -277,7 +278,8 @@ a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; border-ra
   .site-nav, .hero, .projects-section, footer { width: min(100% - 36px, 1240px); }
   .site-nav { height: 74px; }
   .portfolio-brand-logo { width: 48px; height: 48px; }
-  .site-nav > div { gap: 18px; }
+  .site-nav > div { gap: 14px; }
+  .site-nav > div a { font-size: 12px; }
   .hero { min-height: auto; padding: 135px 0 78px; }
   .hero h1 { font-size: 49px; }
   .hero-intro { font-size: 16px; }

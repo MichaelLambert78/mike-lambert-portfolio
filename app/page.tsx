@@ -131,6 +131,8 @@ export default function Home() {
         <div>
           <a href="#projects">Projects</a>
           <a href="https://github.com/MichaelLambert78" target="_blank" rel="noreferrer">GitHub <ArrowIcon /></a>
+          <a href="https://www.linkedin.com/in/mike-lambert2/" target="_blank" rel="noreferrer">LinkedIn <ArrowIcon /></a>
+          <a href="mailto:mjl4878@gmail.com">Email</a>
         </div>
       </nav>
 
@@ -184,8 +186,12 @@ export default function Home() {
           <h2>Thoughtful software.<br />Practical outcomes.</h2>
         </div>
         <div className="footer-note">
-          <p>Designed, developed, deployed, and maintained by Mike Lambert.</p>
-          <a href="https://github.com/MichaelLambert78" target="_blank" rel="noreferrer">github.com/MichaelLambert78 <ArrowIcon /></a>
+          <p>Designed, developed, deployed, and maintained by Mike Lambert. Open to conversations about systems, automation, and product work.</p>
+          <div className="footer-links">
+            <a href="mailto:mjl4878@gmail.com">mjl4878@gmail.com <ArrowIcon /></a>
+            <a href="https://www.linkedin.com/in/mike-lambert2/" target="_blank" rel="noreferrer">linkedin.com/in/mike-lambert2 <ArrowIcon /></a>
+            <a href="https://github.com/MichaelLambert78" target="_blank" rel="noreferrer">github.com/MichaelLambert78 <ArrowIcon /></a>
+          </div>
         </div>
       </footer>
     </main>
