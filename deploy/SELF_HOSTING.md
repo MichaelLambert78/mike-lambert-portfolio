@@ -41,7 +41,8 @@ The script refuses to run unless the PR is merged. It builds `main` locally
 (Node 22.13+), confirms nginx is serving the expected web root in the
 container, backs up the web root and nginx site config to
 `/root/portfolio-backups/` (keeping the newest 3), uploads the new build beside
-the live one, carries over the private `gala/*.jpg` images, swaps the folders,
+the live one, carries over files that are not in git (the private
+`gala/*.jpg` images and the original `assets/brand/*` logo files), swaps the folders,
 and checks `/version.txt` answers with the new commit. nginx is never
 restarted, and the stats service is not touched. It prints an undo command
 after every deploy that made a backup.
