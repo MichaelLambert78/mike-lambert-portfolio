@@ -74,7 +74,7 @@ export default function Home() {
         <div className="work-grid">
           {projects.map((project) => (
             <a className="work-card" key={project.slug} href={`/work/${project.slug}/`}>
-              <div className={`work-visual tint-${project.tint}`}>
+              <div className="work-visual">
                 <Preview kind={project.hero} />
               </div>
               <div className="work-meta">
