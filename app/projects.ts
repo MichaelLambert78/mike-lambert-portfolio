@@ -220,7 +220,7 @@ export const projects: Project[] = [
     name: "Questbound",
     category: "Game engine",
     status: "Private playtest",
-    summary: "A reusable old-school RPG engine with campaigns, d20 combat and permadeath.",
+    summary: "An old-school RPG engine with d20 combat and permadeath.",
     tagline:
       "A reusable old-school RPG engine for characters, campaigns, combat, monsters, loot and permanent-death adventures, built in the browser and tuned through playtesting.",
     role: "Design, build, operate",
