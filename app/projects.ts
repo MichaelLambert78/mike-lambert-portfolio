@@ -2,8 +2,7 @@
 //
 // Every screen, figure and record shown on the site is SAMPLE data. Real
 // project data is private and must never be committed to this public repo.
-// Values written as [LIKE THIS] are placeholders to fill with safe, rounded
-// figures before a public deploy.
+// Results are qualitative on purpose: no invented figures.
 
 export type CapabilityId =
   | "product"
@@ -82,7 +81,7 @@ export const projects: Project[] = [
     tagline:
       "A self-hosted command center that turns receipts, sales and bank records into one review-driven financial workflow.",
     role: "Design, build, operate",
-    timeline: "[START] to now",
+    timeline: "2026",
     platform: "Web, self-hosted",
     stack: ["Python", "Flask", "SQLite", "Docker", "Google APIs"],
     capabilities: ["product", "data", "automation", "ops"],
@@ -113,9 +112,9 @@ export const projects: Project[] = [
     before: ["Receipts in several places", "Spreadsheet reconciliation", "Duplicates found at tax time"],
     after: ["One inbox-fed review queue", "Automatic matching, human approval", "Duplicates held before they book"],
     results: [
-      { value: "[X]h → [Y]h", label: "monthly close" },
-      { value: "[Z]%", label: "auto-categorised" },
-      { value: "[N]", label: "records processed" },
+      { value: "Review-first", label: "nothing reaches the books without approval" },
+      { value: "Auto-matched", label: "receipts linked to transactions automatically" },
+      { value: "Tax-ready", label: "categories that map to how an accountant reads them" },
     ],
     demoUrl: "https://knownstate-demo.waffle-cloud.com/",
     linkLabel: "Try the demo",
@@ -129,7 +128,7 @@ export const projects: Project[] = [
     tagline:
       "A focused job-search workspace that converts noisy feeds into a prioritised pipeline that learns from every decision.",
     role: "Design, build, operate",
-    timeline: "[START] to now",
+    timeline: "2026",
     platform: "Web, self-hosted",
     stack: ["Python", "SQLite", "Docker", "Automation"],
     capabilities: ["product", "data", "automation", "ops"],
@@ -158,9 +157,9 @@ export const projects: Project[] = [
     before: ["Many tabs, many sources", "Same listing seen repeatedly", "Decisions forgotten"],
     after: ["One de-duplicated feed", "Scored, prioritised queue", "Every decision recorded"],
     results: [
-      { value: "[N]", label: "sources combined" },
-      { value: "[X]%", label: "duplicates removed" },
-      { value: "[Y] min", label: "daily review time" },
+      { value: "One feed", label: "every source normalised and de-duplicated" },
+      { value: "Scored", label: "rule-based ranking puts the best fits first" },
+      { value: "Remembered", label: "every decision and rejection reason recorded" },
     ],
   },
   {
@@ -172,7 +171,7 @@ export const projects: Project[] = [
     tagline:
       "A cash-flow planner built around the way bills and income actually move through a household, with a native iOS companion.",
     role: "Design, build, operate",
-    timeline: "[START] to now",
+    timeline: "2026",
     platform: "Web + iOS",
     stack: ["Flask", "SQLite", "Docker", "Cloudflare", "Swift"],
     capabilities: ["product", "data", "api-mobile", "ops"],
@@ -202,7 +201,7 @@ export const projects: Project[] = [
     after: ["Pay-cycle planning", "Recurring activity tracked automatically", "Native iOS companion"],
     results: [
       { value: "2", label: "pay cycles modelled per month" },
-      { value: "[N]", label: "API endpoints, versioned" },
+      { value: "Versioned API", label: "web and iOS share one contract" },
       { value: "Web + iOS", label: "one source of truth" },
     ],
   },
@@ -215,7 +214,7 @@ export const projects: Project[] = [
     tagline:
       "A complete visual and content rebuild for a New York event-production company, translated from a supplied wireframe into a polished, responsive WordPress site.",
     role: "Design and build",
-    timeline: "[DATES]",
+    timeline: "2026",
     platform: "WordPress",
     stack: ["WordPress", "WPBakery", "HTML", "CSS", "Responsive UX"],
     capabilities: ["product", "client"],
@@ -245,7 +244,7 @@ export const projects: Project[] = [
     after: ["Polished responsive site", "Venue discovery and galleries", "Client-editable content"],
     results: [
       { value: "Live", label: "production client site" },
-      { value: "[N]", label: "page templates" },
+      { value: "Responsive", label: "built for phone, tablet and desktop" },
       { value: "Handoff", label: "client maintains it" },
     ],
     demoUrl: "https://gala-productions.com/",
