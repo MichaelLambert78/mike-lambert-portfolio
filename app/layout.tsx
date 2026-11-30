@@ -5,7 +5,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Mike Lambert — Projects",
   description:
-    "Selected self-hosted software projects designed, built, and operated end-to-end by Mike Lambert.",
+    "Product engineering case studies: self-hosted software designed, built, and operated end-to-end by Mike Lambert.",
   icons: {
     icon: [
       { url: "/brand/ml-favicon.ico", sizes: "any" },
@@ -22,6 +22,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   preload("/fonts/inter-latin-var.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+  preload("/fonts/space-grotesk-latin-var.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
 
   return (
     <html lang="en">
