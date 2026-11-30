@@ -10,6 +10,7 @@ export type CapabilityId =
   | "automation"
   | "api-mobile"
   | "ops"
+  | "research"
   | "client";
 
 export type Capability = {
@@ -24,6 +25,7 @@ export const capabilities: Capability[] = [
   { id: "automation", name: "Workflow automation", summary: "Ingestion, matching and scoring that remove repetitive work." },
   { id: "api-mobile", name: "APIs and mobile", summary: "Versioned APIs and a native iOS companion." },
   { id: "ops", name: "Self-hosting and operations", summary: "Containers, tunnels, backups and monitoring I run myself." },
+  { id: "research", name: "Research and UX review", summary: "Playtest data, simulation and audits that decide what gets built." },
   { id: "client", name: "Client delivery", summary: "From a client's brief to a site they can maintain." },
 ];
 
@@ -42,8 +44,13 @@ export type PreviewKind =
   | "known-state-flow"
   | "job-watch-queue"
   | "job-watch-flow"
-  | "home-ledger-phone"
+  | "home-ledger-desktop"
   | "home-ledger-cycle"
+  | "home-ledger-allocations"
+  | "questbound-fight"
+  | "questbound-hero"
+  | "questbound-review"
+  | "questbound-map"
   | "gala-compare"
   | "gala-structure";
 
@@ -169,40 +176,98 @@ export const projects: Project[] = [
     status: "Private production",
     summary: "Cash-flow planning around pay cycles, not months.",
     tagline:
-      "A cash-flow planner built around the way bills and income actually move through a household, with a native iOS companion.",
+      "A desktop-first cash-flow planner built around the way bills and income actually move through a household, with a native iOS companion for checking in on the go.",
     role: "Design, build, operate",
     timeline: "2026",
-    platform: "Web + iOS",
+    platform: "Desktop web + iOS companion",
     stack: ["Flask", "SQLite", "Docker", "Cloudflare", "Swift"],
     capabilities: ["product", "data", "api-mobile", "ops"],
-    hero: "home-ledger-phone",
+    hero: "home-ledger-desktop",
     tint: "sand",
     challenge: [
       "Calendar-month budgets did not match how money actually moves. Bills fall between paydays, so the real question is what is available until the next one.",
     ],
     approach: [
-      "Model the budget around two pay cycles a month, calculate available cash per cycle, and expose it through a versioned API that the iOS app shares with the web.",
+      "Model the budget around two bill-pay cycles a month and calculate available cash per cycle. The desktop app is where the planning happens: one screen per cycle with income, bills, allocations and what is left to apply.",
+      "Everything goes through a versioned API, so the iOS companion shows the same numbers as the desktop.",
     ],
     features: [
       {
         label: "Cycle view",
         title: "What's available until payday",
-        body: "Balances, upcoming bills and allocations combine into one available-cash figure for the current and next cycle.",
+        body: "Each cycle gets one desktop screen: known income, bills, fixed allocations and available cash across the top, with the detail underneath.",
         preview: "home-ledger-cycle",
       },
       {
-        label: "iOS companion",
-        title: "The same answer in your pocket",
-        body: "A native Swift app reads the same versioned API, so web and phone never disagree.",
-        preview: "home-ledger-phone",
+        label: "Allocations",
+        title: "Every cycle, the same commitments",
+        body: "Savings, spending money and paybacks are set aside each cycle, with payments recorded against them and payback balances counted down. A native iOS companion reads the same API for quick checks.",
+        preview: "home-ledger-allocations",
       },
     ],
-    before: ["Monthly budget that never matched", "Bills tracked in a spreadsheet", "No mobile view"],
+    before: ["Monthly budget that never matched", "Bills tracked in a spreadsheet", "No single view of a pay period"],
     after: ["Pay-cycle planning", "Recurring activity tracked automatically", "Native iOS companion"],
     results: [
       { value: "2", label: "pay cycles modelled per month" },
       { value: "Versioned API", label: "web and iOS share one contract" },
-      { value: "Web + iOS", label: "one source of truth" },
+      { value: "Desktop-first", label: "planning on a big screen, checks on the phone" },
+    ],
+  },
+  {
+    slug: "questbound",
+    name: "Questbound",
+    category: "Game engine",
+    status: "Private playtest",
+    summary: "A reusable old-school RPG engine with campaigns, d20 combat and permadeath.",
+    tagline:
+      "A reusable old-school RPG engine for characters, campaigns, combat, monsters, loot and permanent-death adventures, built in the browser and tuned through playtesting.",
+    role: "Design, build, operate",
+    timeline: "2026",
+    platform: "Web, self-hosted",
+    stack: ["Python", "Flask", "SQLite", "JSON content", "Jinja"],
+    capabilities: ["product", "data", "ops", "research"],
+    hero: "questbound-fight",
+    tint: "mist",
+    challenge: [
+      "Build a tabletop-style RPG that plays in a browser: real d20 rules, classes with distinct abilities, progression from level 1 to 20, and death that is permanent.",
+      "It had to be an engine rather than one game. New worlds should arrive as content, without rewriting the application.",
+    ],
+    approach: [
+      "Wrote the rules first: a level 1 to 20 XP curve, stat points, proficiency tiers and visible natural d20 rolls. Then built a Flask engine that reads campaigns, quests and story branches from JSON, kept apart from the code.",
+      "Shipped in small versioned releases with a plain-language changelog and regression tests for combat balance. When early playtesters left quickly, ran a read-only, AI-assisted second-opinion review and rebuilt the play experience around what it found.",
+    ],
+    features: [
+      {
+        label: "Heroes",
+        title: "Classes, gear and a life worth protecting",
+        body: "A guided creator for class, portrait and name. Warrior, Wizard and Hunter each have their own abilities, eight equipment slots, loot tiers, a village merchant, and progression to level 20. A fallen hero stays fallen.",
+        preview: "questbound-hero",
+      },
+      {
+        label: "Second opinion",
+        title: "Find out why players quit",
+        body: "Findings were ranked P0 to P2. Most players left through friction and hidden odds, not difficulty, which changed what got built first.",
+        preview: "questbound-review",
+      },
+      {
+        label: "Visible odds",
+        title: "Combat where decisions beat luck",
+        body: "Every action shows the stat, the number you need and your real chance. Both d20 rolls spin on screen and stay in the story log.",
+        preview: "questbound-fight",
+      },
+      {
+        label: "Story engine",
+        title: "Campaigns as content, checked like code",
+        body: "Campaigns live in JSON, separate from the engine. A story map shows every node and choice, and catches unreachable steps and choices that change nothing.",
+        preview: "questbound-map",
+      },
+    ],
+    before: ["Rules on paper, one hard-coded quest", "Combat odds hidden behind flavour text", "Story bugs invisible until played"],
+    after: ["Engine with campaigns as content", "Odds and dice shown on every action", "Story graph mapped and checked"],
+    results: [
+      { value: "Engine + content", label: "new campaigns without rewriting the app" },
+      { value: "Evidence-led", label: "playtest data and simulation set the priorities" },
+      { value: "Shipped often", label: "small releases, each in a plain-language changelog" },
     ],
   },
   {

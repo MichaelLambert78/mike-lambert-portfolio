@@ -36,12 +36,13 @@ test("renders the branded portfolio and project catalog", async () => {
   assert.match(html, /Known State/);
   assert.match(html, /Job Watch/);
   assert.match(html, /HomeLedger/);
+  assert.match(html, /Questbound/);
   assert.match(html, /Gala Productions/);
   assert.match(html, /github\.com\/MichaelLambert78/);
 });
 
 test("renders a case study page for every project", async () => {
-  for (const slug of ["known-state", "job-watch", "homeledger", "gala-productions"]) {
+  for (const slug of ["known-state", "job-watch", "homeledger", "questbound", "gala-productions"]) {
     const response = await renderPortfolio(`/work/${slug}`);
     assert.equal(response.status, 200, slug);
     const html = await response.text();
@@ -55,7 +56,7 @@ test("renders a case study page for every project", async () => {
 test("links the homepage to each case study", async () => {
   const html = await (await renderPortfolio()).text();
   assert.match(html, /What I can do, with proof/);
-  for (const slug of ["known-state", "job-watch", "homeledger", "gala-productions"]) {
+  for (const slug of ["known-state", "job-watch", "homeledger", "questbound", "gala-productions"]) {
     assert.match(html, new RegExp(`href="/work/${slug}/"`));
   }
 });

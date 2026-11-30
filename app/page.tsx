@@ -22,7 +22,7 @@ export default function Home() {
       <section className="wrap" aria-label="Product screens, sample data">
         <div className="collage">
           <Preview kind="known-state-dashboard" />
-          <Preview kind="home-ledger-phone" />
+          <Preview kind="home-ledger-desktop" />
           <Preview kind="job-watch-queue" />
         </div>
       </section>
