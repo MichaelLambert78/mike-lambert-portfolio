@@ -32,7 +32,7 @@ test("renders the branded portfolio and project catalog", async () => {
   const html = await response.text();
 
   assert.match(html, /<title>Mike Lambert — Projects<\/title>/);
-  assert.match(html, /portfolio-logo-dark-192\.png/);
+  assert.match(html, /ml-logo-192\.png/);
   assert.match(html, /Known State/);
   assert.match(html, /Job Watch/);
   assert.match(html, /HomeLedger/);
@@ -43,10 +43,10 @@ test("renders the branded portfolio and project catalog", async () => {
 
 test("emits the production brand assets", async () => {
   const assets = [
-    "../dist/client/brand/portfolio-logo-dark-192.png",
-    "../dist/client/brand/favicon.ico",
-    "../dist/client/brand/favicon-32.png",
-    "../dist/client/brand/apple-touch-icon.png",
+    "../dist/client/brand/ml-logo-192.png",
+    "../dist/client/brand/ml-favicon.ico",
+    "../dist/client/brand/ml-favicon-32.png",
+    "../dist/client/brand/ml-apple-touch-icon.png",
   ];
 
   await Promise.all(

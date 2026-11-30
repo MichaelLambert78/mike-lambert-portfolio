@@ -124,7 +124,7 @@ export default function Home() {
         <a className="monogram" href="#top" aria-label="Mike Lambert projects home">
           <img
             className="portfolio-brand-logo"
-            src="/brand/portfolio-logo-dark-192.png"
+            src="/brand/ml-logo-192.png"
             alt="Mike Lambert"
           />
         </a>
