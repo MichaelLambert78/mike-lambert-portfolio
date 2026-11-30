@@ -41,9 +41,28 @@ REPO_DIR="${PORTFOLIO_REPO_DIR:-$(cd "$SCRIPT_DIR/.." && pwd)}"
 
 # Local, untracked settings: PORTFOLIO_PROXMOX, PORTFOLIO_CT, and optionally
 # PORTFOLIO_WEBROOT and PORTFOLIO_PUBLIC_URL.
-if [[ -f "$REPO_DIR/.env.deploy" ]]; then
-  # shellcheck disable=SC1091
-  source "$REPO_DIR/.env.deploy"
+# Read as plain KEY=value lines (not run as a script), so a typo or a leftover
+# <placeholder> gives a clear message instead of a bash syntax error.
+ENV_FILE="$REPO_DIR/.env.deploy"
+if [[ -f "$ENV_FILE" ]]; then
+  lineno=0
+  while IFS= read -r line || [[ -n "$line" ]]; do
+    lineno=$((lineno + 1))
+    line="${line%$'\r'}"
+    [[ "$line" =~ ^[[:space:]]*(#|$) ]] && continue
+    if [[ "$line" =~ ^[[:space:]]*(PORTFOLIO_[A-Z_]+)[[:space:]]*=[[:space:]]*(.*)$ ]]; then
+      key="${BASH_REMATCH[1]}"; val="${BASH_REMATCH[2]}"
+      val="${val%"${val##*[![:space:]]}"}"
+      if [[ "$val" =~ ^\"(.*)\"$ || "$val" =~ ^\'(.*)\'$ ]]; then val="${BASH_REMATCH[1]}"; fi
+      if [[ "$val" == *"<"* || "$val" == *">"* ]]; then
+        printf '\nSTOPPED: %s line %d still has a placeholder: %s\n' "$ENV_FILE" "$lineno" "$line" >&2; exit 1
+      fi
+      # Settings already in the environment win over the file.
+      [[ -n "${!key:-}" ]] || printf -v "$key" '%s' "$val"
+    else
+      printf '\nSTOPPED: %s line %d is not a PORTFOLIO_...=value setting: %s\n' "$ENV_FILE" "$lineno" "$line" >&2; exit 1
+    fi
+  done <"$ENV_FILE"
 fi
 
 PROXMOX="${PORTFOLIO_PROXMOX:-}"
@@ -69,7 +88,9 @@ for arg in "$@"; do
 done
 
 [[ "$PR" =~ ^[0-9]+$ ]] || fail "give the pull request number, e.g.  bash deploy/deploy-portfolio.sh 3 --dry-run"
-[[ -n "$PROXMOX" && -n "$CT" ]] || fail "set PORTFOLIO_PROXMOX and PORTFOLIO_CT in $REPO_DIR/.env.deploy (copy deploy/env.deploy.example)"
+[[ -f "$ENV_FILE" || ( -n "$PROXMOX" && -n "$CT" ) ]] || fail "no settings file. Run:  cp $REPO_DIR/deploy/env.deploy.example $ENV_FILE  and fill it in."
+[[ -n "$PROXMOX" ]] || fail "PORTFOLIO_PROXMOX is empty in $ENV_FILE (e.g. PORTFOLIO_PROXMOX=root@your-proxmox-host)"
+[[ -n "$CT" ]] || fail "PORTFOLIO_CT is empty in $ENV_FILE (the portfolio container's number)"
 [[ "$CT" =~ ^[0-9]+$ ]] || fail "PORTFOLIO_CT must be a container number"
 [[ "$WEBROOT" =~ ^/[A-Za-z0-9._/-]+$ && "$WEBROOT" != "/" ]] || fail "PORTFOLIO_WEBROOT looks wrong: $WEBROOT"
 WEBROOT="${WEBROOT%/}"
