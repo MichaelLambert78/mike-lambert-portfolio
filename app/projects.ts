@@ -53,6 +53,7 @@ export type PreviewKind =
   | "questbound-hero"
   | "questbound-review"
   | "questbound-map"
+  | "questbound-world"
   | "gala-compare"
   | "gala-structure";
 
@@ -247,6 +248,12 @@ export const projects: Project[] = [
         preview: "questbound-play",
       },
       {
+        label: "World",
+        title: "A place worth exploring",
+        body: "Every quest has its own painted scene, from lantern-lit roads to overgrown ruins, battles and spellcraft. The art sets the mood before the narrator says a word, and it holds up on a phone as well as a big screen.",
+        preview: "questbound-world",
+      },
+      {
         label: "Heroes",
         title: "Classes, gear and a life worth protecting",
         body: "A guided creator for class, portrait and name. Warrior, Wizard and Hunter each have their own abilities, plus eight equipment slots, loot tiers, a village merchant and progression to level 20. A fallen hero stays fallen.",
@@ -278,6 +285,8 @@ export const projects: Project[] = [
       { value: "One campaign", label: "The First Light complete, more planned on the same engine" },
       { value: "Shipped often", label: "small releases, each in a plain-language changelog" },
     ],
+    demoUrl: "https://questbound.waffle-cloud.com/",
+    linkLabel: "Play the beta",
   },
   {
     slug: "gala-productions",

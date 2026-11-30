@@ -10,6 +10,7 @@ import {
   QuestboundMap,
   QuestboundPlay,
   QuestboundReview,
+  QuestboundWorld,
 } from "./mocks";
 import type { PreviewKind } from "./projects";
 
@@ -237,6 +238,8 @@ export function Preview({ kind, large = false }: { kind: PreviewKind; large?: bo
       return <QuestboundReview />;
     case "questbound-map":
       return <QuestboundMap />;
+    case "questbound-world":
+      return <QuestboundWorld />;
     case "gala-compare":
       return (
         <div className={`${cls} gala`} aria-label="Gala Productions wireframe and final website comparison">
