@@ -25,8 +25,8 @@
 #   5. Backs up the live web folder and the nginx site config to
 #      /root/portfolio-backups/ in the container. The backup is written under a
 #      temporary name and only gets its real name once it is complete.
-#   6. Uploads the new site next to the live one, copies over the private client
-#      images (gala/*.jpg) that are not in git, matches the live folder's owner,
+#   6. Uploads the new site next to the live one, copies over the live files that
+#      are not in git (gala/*.jpg, assets/brand/*), matches the live folder's owner,
 #      then swaps the new folder in. nginx is not restarted or reloaded; it just
 #      starts serving the new files. The stats service on :8080 is not touched.
 #   7. Checks the site answers locally with the new version, then publicly.
@@ -75,7 +75,19 @@ WEBROOT="${PORTFOLIO_WEBROOT:-/var/www/portfolio}"
 PUBLIC_URL="${PORTFOLIO_PUBLIC_URL:-https://projects.waffle-cloud.com}"
 BACKUP_DIR=/root/portfolio-backups
 KEEP=3                      # how many before-pr backups to have after a deploy
-PRESERVE_GLOB="gala/*.jpg"  # private files on the live site that are not in git
+# Files on the live site that are not in git and must survive a deploy:
+#   gala/*.jpg      client-owned Gala Productions images (kept out of the public repo)
+#   assets/brand/*  the original hand-added logo files; the site now uses /brand/,
+#                   but old links (e.g. a dashboard icon) may still point here
+PRESERVE_GLOBS=("gala/*.jpg" "assets/brand/*")
+is_preserved() {
+  local g
+  for g in "${PRESERVE_GLOBS[@]}"; do
+    # shellcheck disable=SC2053
+    [[ "$1" == $g ]] && return 0
+  done
+  return 1
+}
 
 # Give up on a dead connection instead of sitting there forever.
 SSH=(ssh -o ConnectTimeout=15 -o ServerAliveInterval=15 -o ServerAliveCountMax=4)
@@ -180,17 +192,16 @@ echo "Web folder: $WEBROOT   Owner: $OWNER   Live version now: $LIVE"
 "${SSH[@]}" "$PROXMOX" "pct exec $CT -- bash -c 'cd $WEBROOT && find . -type f | sed \"s|^\\./||\"'" | LC_ALL=C sort >"$WORK/live-files.txt"
 added=$(LC_ALL=C comm -13 "$WORK/live-files.txt" "$WORK/new-files.txt" | wc -l)
 preserved=$(cd "$WORK" && LC_ALL=C comm -23 live-files.txt new-files.txt | while read -r f; do
-  # shellcheck disable=SC2053
-  [[ "$f" == $PRESERVE_GLOB ]] && echo "$f"; done || true)
+  is_preserved "$f" && echo "$f"; done || true)
 dropped=$(LC_ALL=C comm -23 "$WORK/live-files.txt" "$WORK/new-files.txt" | while read -r f; do
-  # shellcheck disable=SC2053
-  [[ "$f" == $PRESERVE_GLOB ]] || echo "$f"; done || true)
+  is_preserved "$f" || echo "$f"; done || true)
 same_index=no
 if "${SSH[@]}" "$PROXMOX" "pct exec $CT -- cat $WEBROOT/index.html" | cmp -s - "$DIST/index.html"; then same_index=yes; fi
 echo "New files: $added.   index.html identical to live: $same_index."
 if [[ -n "$preserved" ]]; then
-  echo "Private files kept from the live site (not in git):"; printf '  %s\n' $preserved
-else
+  echo "Files kept from the live site (not in git):"; printf '  %s\n' $preserved
+fi
+if [[ "$preserved" != *gala/* ]]; then
   echo "WARNING: no private gala/*.jpg images on the live site to keep; the Gala comparison will show broken images."
 fi
 if [[ -n "$dropped" ]]; then
@@ -315,7 +326,7 @@ say "Swapping it in"
 set -eu
 live=\$1; new=\$2; prev=\$3; owner=\$4
 cd "\$live"
-for f in $PRESERVE_GLOB; do
+for f in ${PRESERVE_GLOBS[*]}; do
   [ -f "\$f" ] || continue
   mkdir -p "\$new/\$(dirname "\$f")"
   cp -a -- "\$f" "\$new/\$f"
