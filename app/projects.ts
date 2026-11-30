@@ -236,7 +236,7 @@ export const projects: Project[] = [
     ],
     approach: [
       "Wrote the rules first: an XP curve to level 20, stat points, proficiency tiers and visible natural d20 rolls. Built a Flask engine that reads campaigns, quests and branching story steps from JSON, kept apart from the code, and wrote the story to a one-page narrator voice guide.",
-      "Anyone can try it as a guest; saving a hero takes an invite code. The artwork is AI-generated. Releases are small and versioned, each with a plain-language changelog and regression tests for combat balance.",
+      "Anyone can try it as a guest; saving a hero takes an invite code. Releases are small and versioned, each with a plain-language changelog and regression tests for combat balance.",
       "When early playtesters left quickly, ran a read-only, AI-assisted second-opinion review and began rebuilding the play experience around what it found. That rebuild is still in progress.",
     ],
     features: [
