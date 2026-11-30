@@ -1,4 +1,16 @@
 import Link from "next/link";
+import {
+  JobWatchDashboard,
+  JobWatchExplorer,
+  KnownStateDashboard,
+  KnownStateFlow,
+  KnownStateQueue,
+  QuestboundFight,
+  QuestboundHero,
+  QuestboundMap,
+  QuestboundPlay,
+  QuestboundReview,
+} from "./mocks";
 import type { PreviewKind } from "./projects";
 
 export const contact = {
@@ -52,16 +64,6 @@ export function SiteFooter() {
 
 function SampleTag() {
   return <span className="sample-tag">Sample data</span>;
-}
-
-function Bars({ heights, highlight }: { heights: number[]; highlight: number }) {
-  return (
-    <div className="bars">
-      {heights.map((h, i) => (
-        <span key={i} className={i === highlight ? "hot" : undefined} style={{ height: `${h}%` }} />
-      ))}
-    </div>
-  );
 }
 
 const hlStats = [
@@ -168,55 +170,17 @@ export function Preview({ kind, large = false }: { kind: PreviewKind; large?: bo
 
   switch (kind) {
     case "known-state-dashboard":
-      return (
-        <div className={cls} aria-hidden="true">
-          <div className="screen-head"><b>Known State</b><SampleTag /></div>
-          <div className="stat-grid">
-            <div><small>YTD spend</small><strong>$12,840</strong></div>
-            <div><small>Cash result</small><strong>+$4,216</strong></div>
-            <div><small>Needs review</small><strong>7</strong></div>
-          </div>
-          <Bars heights={[45, 62, 52, 78, 70, 92]} highlight={5} />
-        </div>
-      );
+      return <KnownStateDashboard large={large} />;
     case "known-state-queue":
-      return (
-        <div className={cls} aria-hidden="true">
-          <div className="screen-head"><b>Review queue · 14 pending</b><SampleTag /></div>
-          <div className="row"><span>Hardware store · $84.20</span><em>Matched</em></div>
-          <div className="row"><span>Duplicate of #1042</span><em>Held</em></div>
-          <div className="row"><span>Software · $29.00</span><span>Tools</span></div>
-          <div className="row"><span>Office supplies · $46.75</span><span>Supplies</span></div>
-        </div>
-      );
+      return <KnownStateQueue />;
     case "known-state-flow":
-      return (
-        <div className={cls} aria-hidden="true">
-          <div className="screen-head"><b>Ingestion</b><SampleTag /></div>
-          <div className="flow">
-            <span>Email</span><i>→</i><span>Parse</span><i>→</i><span>Dedupe</span><i>→</i><span className="accent">Queue</span>
-          </div>
-        </div>
-      );
+      return <KnownStateFlow />;
+    case "job-watch-dashboard":
+      return <JobWatchDashboard large={large} />;
     case "job-watch-queue":
-      return (
-        <div className={cls} aria-hidden="true">
-          <div className="screen-head"><b>Job Watch</b><SampleTag /></div>
-          <div className="row score"><b>92</b><span>Systems Engineer · Remote</span><em>Review</em></div>
-          <div className="row score"><b>87</b><span>Automation Lead · Hybrid</span><span>Saved</span></div>
-          <div className="row score"><b>74</b><span>Platform Support · Remote</span><span>New</span></div>
-        </div>
-      );
+      return <JobWatchDashboard large={false} />;
     case "job-watch-flow":
-      return (
-        <div className={cls} aria-hidden="true">
-          <div className="screen-head"><b>Pipeline</b><SampleTag /></div>
-          <div className="flow">
-            <span>New</span><i>→</i><span>Review</span><i>→</i><span>Applied</span><i>→</i><span className="accent">Outcome</span>
-          </div>
-          <div className="row"><span>Rejection reason</span><span>Logged</span></div>
-        </div>
-      );
+      return <JobWatchExplorer />;
     case "home-ledger-desktop":
       return (
         <div className={`hl hl-window${large ? " hl-large" : ""}`} aria-hidden="true">
@@ -263,58 +227,16 @@ export function Preview({ kind, large = false }: { kind: PreviewKind; large?: bo
           </div>
         </div>
       );
+    case "questbound-play":
+      return <QuestboundPlay large={large} />;
     case "questbound-fight":
-      return (
-        <div className={`${cls} qb`} aria-hidden="true">
-          <div className="screen-head"><b>Fight · Lantern Keeper</b><SampleTag /></div>
-          <div className="qb-foe">
-            <div><b>Lantern Keeper</b><small>Elite · hits you on 11+</small></div>
-            <div className="meter"><i style={{ width: "58%" }} /></div>
-          </div>
-          <div className="qb-actions">
-            <span><b>Quick Strike</b><small>DEX · 12+ · 45%</small></span>
-            <span><b>Guard</b><small>CON · 10+ · 55%</small></span>
-            <span><b>Drink potion</b><small>+25 HP</small></span>
-            <span className="muted"><b>Flee</b><small>Not here</small></span>
-          </div>
-          <div className="qb-log">You d20 14 + 3 = 17 vs 15 · <em>HIT</em> · 6 damage</div>
-        </div>
-      );
+      return <QuestboundFight />;
     case "questbound-hero":
-      return (
-        <div className={`${cls} qb`} aria-hidden="true">
-          <div className="screen-head"><b>Hero · Wizard · Level 4</b><SampleTag /></div>
-          <div className="stat-grid">
-            <div><small>HP</small><strong>28 / 34</strong></div>
-            <div><small>XP</small><strong>520 / 700</strong></div>
-            <div><small>Gold</small><strong>146</strong></div>
-          </div>
-          <div className="row"><span>Weapon</span><span>Ashwood Staff</span></div>
-          <div className="row"><span>Chest</span><span>Traveller&apos;s Robe</span></div>
-          <div className="row"><span>Status</span><em>Alive</em></div>
-        </div>
-      );
+      return <QuestboundHero />;
     case "questbound-review":
-      return (
-        <div className={cls} aria-hidden="true">
-          <div className="screen-head"><b>Second opinion · findings</b><SampleTag /></div>
-          <div className="row"><span><em>P0</em> First choice is too many screens away</span></div>
-          <div className="row"><span><em>P0</em> Combat odds are hidden</span></div>
-          <div className="row"><span><em>P1</em> Early elite fight is too swingy</span></div>
-          <div className="row"><span><em>P2</em> Choices that change nothing</span></div>
-        </div>
-      );
+      return <QuestboundReview />;
     case "questbound-map":
-      return (
-        <div className={cls} aria-hidden="true">
-          <div className="screen-head"><b>Story map</b><SampleTag /></div>
-          <div className="flow">
-            <span>Road at dusk</span><i>→</i><span>Lantern</span><i>→</i><span>Gate</span><i>→</i><span className="accent">Village</span>
-          </div>
-          <div className="row"><span>Unreachable nodes</span><em>Flagged</em></div>
-          <div className="row"><span>Flags never read</span><em>Flagged</em></div>
-        </div>
-      );
+      return <QuestboundMap />;
     case "gala-compare":
       return (
         <div className={`${cls} gala`} aria-label="Gala Productions wireframe and final website comparison">

@@ -42,11 +42,13 @@ export type PreviewKind =
   | "known-state-dashboard"
   | "known-state-queue"
   | "known-state-flow"
+  | "job-watch-dashboard"
   | "job-watch-queue"
   | "job-watch-flow"
   | "home-ledger-desktop"
   | "home-ledger-cycle"
   | "home-ledger-allocations"
+  | "questbound-play"
   | "questbound-fight"
   | "questbound-hero"
   | "questbound-review"
@@ -139,7 +141,7 @@ export const projects: Project[] = [
     platform: "Web, self-hosted",
     stack: ["Python", "SQLite", "Docker", "Automation"],
     capabilities: ["product", "data", "automation", "ops"],
-    hero: "job-watch-queue",
+    hero: "job-watch-dashboard",
     tint: "mist",
     challenge: [
       "Job listings arrive from many sources, full of duplicates and poor fits. Searching by hand every day was slow and nothing was learned from past decisions.",
@@ -226,7 +228,7 @@ export const projects: Project[] = [
     platform: "Web, self-hosted",
     stack: ["Python", "Flask", "SQLite", "JSON content", "Jinja"],
     capabilities: ["product", "data", "ops", "research"],
-    hero: "questbound-fight",
+    hero: "questbound-play",
     tint: "mist",
     challenge: [
       "Build a tabletop-style RPG that plays in a browser: real d20 rules, classes with distinct abilities, progression from level 1 to 20, and death that is permanent.",
