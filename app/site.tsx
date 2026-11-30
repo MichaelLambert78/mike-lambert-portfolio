@@ -64,6 +64,105 @@ function Bars({ heights, highlight }: { heights: number[]; highlight: number }) 
   );
 }
 
+const hlStats = [
+  { label: "Known income", value: "$4,850.00", note: "All income known" },
+  { label: "Bills", value: "$2,410.00", note: "No estimates" },
+  { label: "Available cash", value: "$615.00", note: "Still available to apply", good: true },
+  { label: "Fixed allocations", value: "$525.00", note: "Once per cycle" },
+  { label: "Applied to goal", value: "$1,300.00", note: "Recorded payments" },
+];
+
+function HlTopbar() {
+  return (
+    <div className="hl-top">
+      <span className="hl-brand"><i>HL</i>HomeLedger</span>
+      <span className="hl-nav"><span>Dashboard</span><span className="on">Cycles</span><span>Accounts</span><span>Recurring</span><span>History</span></span>
+      <span className="hl-ok">Healthy</span>
+    </div>
+  );
+}
+
+function HlStats({ count }: { count: number }) {
+  return (
+    <div className="hl-stats">
+      {hlStats.slice(0, count).map((stat) => (
+        <div key={stat.label}>
+          <small>{stat.label}</small>
+          <strong className={stat.good ? "good" : undefined}>{stat.value}</strong>
+          <span>{stat.note}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function HlPanel({ kicker, title, rows, total }: { kicker: string; title: string; rows: [string, string, string, string?][]; total?: [string, string] }) {
+  return (
+    <div className="hl-panel">
+      <div className="hl-panel-head"><small>{kicker}</small><b>{title}</b></div>
+      {rows.map(([name, meta, amount, tag]) => (
+        <div className="hl-row" key={name}>
+          <span><b>{name}</b><small>{meta}</small></span>
+          <span className="hl-amt">{amount}</span>
+          {tag && <span className={`hl-tag${tag === "Paid" ? " paid" : ""}`}>{tag}</span>}
+        </div>
+      ))}
+      {total && <div className="hl-row hl-total"><b>{total[0]}</b><span className="hl-amt">{total[1]}</span></div>}
+    </div>
+  );
+}
+
+function HlIncome() {
+  return (
+    <HlPanel
+      kicker="Funding"
+      title="Income"
+      rows={[
+        ["Earner A · Salary", "20th · expected", "$2,400.00", "Edit"],
+        ["Earner B · Paycheck", "22nd · actual", "$2,450.00", "Edit"],
+      ]}
+      total={["Known income", "$4,850.00"]}
+    />
+  );
+}
+
+function HlBills() {
+  return (
+    <HlPanel
+      kicker="Obligations"
+      title="Bills"
+      rows={[
+        ["Housing", "actual · paid on the 22nd", "$1,650.00", "Paid"],
+        ["Utilities", "actual · paid on the 22nd", "$310.00", "Paid"],
+        ["Car insurance", "estimate · pending", "$450.00", "Edit"],
+      ]}
+      total={["Known bills", "$2,410.00"]}
+    />
+  );
+}
+
+function HlAllocations() {
+  return (
+    <div className="hl-panel">
+      <div className="hl-panel-head"><small>Every cycle</small><b>Allocations</b></div>
+      <div className="hl-row"><span><b>Emergency fund</b><small>Paid $150.00 · Remaining $0.00</small></span><span className="hl-amt">$150.00</span><span className="hl-tag">Payments</span></div>
+      <div className="hl-row"><span><b>Household spending</b><small>Paid $100.00 · Remaining $25.00</small></span><span className="hl-amt">$125.00</span><span className="hl-tag">Payments</span></div>
+      <div className="hl-row"><span><b>Savings payback</b><small>Paid $250.00 · Remaining $0.00</small><em>$2,000.00 payback remaining · 8 payments left</em></span><span className="hl-amt">$250.00</span><span className="hl-tag">Payments</span></div>
+    </div>
+  );
+}
+
+function HlRemainder() {
+  return (
+    <div className="hl-panel">
+      <div className="hl-panel-head"><small>Goal</small><b>Remainder</b></div>
+      <div className="hl-kv"><span>Target</span><b className="accent">$1,915.00</b></div>
+      <div className="hl-kv"><span>Paid</span><b className="good">$1,300.00</b></div>
+      <div className="hl-kv"><span>Remaining</span><b className="warn">$615.00</b></div>
+    </div>
+  );
+}
+
 export function Preview({ kind, large = false }: { kind: PreviewKind; large?: boolean }) {
   const cls = `screen${large ? " screen-large" : ""}`;
 
@@ -118,33 +217,49 @@ export function Preview({ kind, large = false }: { kind: PreviewKind; large?: bo
           <div className="row"><span>Rejection reason</span><span>Logged</span></div>
         </div>
       );
-    case "home-ledger-phone":
+    case "home-ledger-desktop":
       return (
-        <div className="phone" aria-hidden="true">
-          <div className="phone-screen">
-            <b>HomeLedger</b>
-            <small>Available until the 22nd</small>
-            <strong>$2,184</strong>
-            <div className="meter"><i style={{ width: "62%" }} /></div>
-            <div className="row"><span>Rent</span><span>Paid</span></div>
-            <div className="row"><span>Utilities</span><span>Due 15th</span></div>
-            <SampleTag />
+        <div className={`hl hl-window${large ? " hl-large" : ""}`} aria-hidden="true">
+          <HlTopbar />
+          <div className="hl-body">
+            <div className="hl-title">
+              <div><small>22nd bill-pay cycle</small><b>Sample cycle</b></div>
+              <SampleTag />
+            </div>
+            <HlStats count={large ? 5 : 3} />
+            {large ? (
+              <div className="hl-columns">
+                <div className="hl-stack">
+                  <HlIncome />
+                  <HlBills />
+                </div>
+                <div className="hl-stack">
+                  <HlAllocations />
+                  <HlRemainder />
+                </div>
+              </div>
+            ) : (
+              <HlBills />
+            )}
           </div>
         </div>
       );
     case "home-ledger-cycle":
       return (
-        <div className={cls} aria-hidden="true">
-          <div className="screen-head"><b>Current cycle · 7th to 22nd</b><SampleTag /></div>
-          <div className="stat-grid">
-            <div><small>Available</small><strong>$2,184</strong></div>
-            <div><small>Bills due</small><strong>$1,320</strong></div>
-            <div><small>Allocated</small><strong>$640</strong></div>
+        <div className="hl hl-window" aria-hidden="true">
+          <HlTopbar />
+          <div className="hl-body">
+            <HlStats count={3} />
+            <HlIncome />
           </div>
-          <div className="meters">
-            <div><span>Income</span><div className="meter"><i style={{ width: "88%" }} /></div></div>
-            <div><span>Bills</span><div className="meter"><i style={{ width: "64%" }} /></div></div>
-            <div><span>Allocated</span><div className="meter"><i style={{ width: "42%" }} /></div></div>
+        </div>
+      );
+    case "home-ledger-allocations":
+      return (
+        <div className="hl hl-window" aria-hidden="true">
+          <HlTopbar />
+          <div className="hl-body">
+            <HlAllocations />
           </div>
         </div>
       );

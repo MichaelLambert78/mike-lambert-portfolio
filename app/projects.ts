@@ -44,8 +44,9 @@ export type PreviewKind =
   | "known-state-flow"
   | "job-watch-queue"
   | "job-watch-flow"
-  | "home-ledger-phone"
+  | "home-ledger-desktop"
   | "home-ledger-cycle"
+  | "home-ledger-allocations"
   | "questbound-fight"
   | "questbound-hero"
   | "questbound-review"
@@ -175,40 +176,41 @@ export const projects: Project[] = [
     status: "Private production",
     summary: "Cash-flow planning around pay cycles, not months.",
     tagline:
-      "A cash-flow planner built around the way bills and income actually move through a household, with a native iOS companion.",
+      "A desktop-first cash-flow planner built around the way bills and income actually move through a household, with a native iOS companion for checking in on the go.",
     role: "Design, build, operate",
     timeline: "2026",
-    platform: "Web + iOS",
+    platform: "Desktop web + iOS companion",
     stack: ["Flask", "SQLite", "Docker", "Cloudflare", "Swift"],
     capabilities: ["product", "data", "api-mobile", "ops"],
-    hero: "home-ledger-phone",
+    hero: "home-ledger-desktop",
     tint: "sand",
     challenge: [
       "Calendar-month budgets did not match how money actually moves. Bills fall between paydays, so the real question is what is available until the next one.",
     ],
     approach: [
-      "Model the budget around two pay cycles a month, calculate available cash per cycle, and expose it through a versioned API that the iOS app shares with the web.",
+      "Model the budget around two bill-pay cycles a month and calculate available cash per cycle. The desktop app is where the planning happens: one screen per cycle with income, bills, allocations and what is left to apply.",
+      "Everything goes through a versioned API, so the iOS companion shows the same numbers as the desktop.",
     ],
     features: [
       {
         label: "Cycle view",
         title: "What's available until payday",
-        body: "Balances, upcoming bills and allocations combine into one available-cash figure for the current and next cycle.",
+        body: "Each cycle gets one desktop screen: known income, bills, fixed allocations and available cash across the top, with the detail underneath.",
         preview: "home-ledger-cycle",
       },
       {
-        label: "iOS companion",
-        title: "The same answer in your pocket",
-        body: "A native Swift app reads the same versioned API, so web and phone never disagree.",
-        preview: "home-ledger-phone",
+        label: "Allocations",
+        title: "Every cycle, the same commitments",
+        body: "Savings, spending money and paybacks are set aside each cycle, with payments recorded against them and payback balances counted down. A native iOS companion reads the same API for quick checks.",
+        preview: "home-ledger-allocations",
       },
     ],
-    before: ["Monthly budget that never matched", "Bills tracked in a spreadsheet", "No mobile view"],
+    before: ["Monthly budget that never matched", "Bills tracked in a spreadsheet", "No single view of a pay period"],
     after: ["Pay-cycle planning", "Recurring activity tracked automatically", "Native iOS companion"],
     results: [
       { value: "2", label: "pay cycles modelled per month" },
       { value: "Versioned API", label: "web and iOS share one contract" },
-      { value: "Web + iOS", label: "one source of truth" },
+      { value: "Desktop-first", label: "planning on a big screen, checks on the phone" },
     ],
   },
   {
