@@ -57,6 +57,14 @@ The generated site is written to `selfhost-dist/`. See
 [`deploy/SELF_HOSTING.md`](deploy/SELF_HOSTING.md) for the Nginx deployment
 layout.
 
+## Deploying
+
+Changes land through pull requests. After a PR is merged, it goes live with
+`bash deploy/deploy-portfolio.sh <PR number> --dry-run`, then the same command
+without `--dry-run`. See
+[`deploy/SELF_HOSTING.md`](deploy/SELF_HOSTING.md#updating-the-live-site) for
+setup.
+
 ## Client-owned assets
 
 The Gala Productions wireframe and completed-site comparison images are not

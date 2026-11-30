@@ -19,8 +19,31 @@ it into `/var/www/portfolio`. Install `deploy/nginx.conf` as the enabled nginx
 site. The existing Cloudflare Tunnel can then route the public portfolio
 hostname to the LXC's port 80.
 
-## Update
+## Updating the live site
 
-Add or edit project data in `app/projects.ts`, add any associated assets under
-`public/`, run the export again, and replace the contents of
-`/var/www/portfolio` with the new artifact.
+Changes go in through pull requests. Once a PR is merged into `main`, put it
+live from your workstation with `deploy/deploy-portfolio.sh`.
+
+One-time setup:
+
+```bash
+cp deploy/env.deploy.example .env.deploy   # then fill in the host and container
+```
+
+Every deploy:
+
+```bash
+bash deploy/deploy-portfolio.sh <PR number> --dry-run   # look first, changes nothing
+bash deploy/deploy-portfolio.sh <PR number>             # deploy
+```
+
+The script refuses to run unless the PR is merged. It builds `main` locally
+(Node 22.13+), confirms nginx is serving the expected web root in the
+container, backs up the web root and nginx site config to
+`/root/portfolio-backups/` (keeping the newest 3), uploads the new build beside
+the live one, carries over the private `gala/*.jpg` images, swaps the folders,
+and checks `/version.txt` answers with the new commit. nginx is never
+restarted, and the stats service is not touched. It prints an undo command
+after every deploy that made a backup.
+
+`/version.txt` on the live site always shows which commit and PR are deployed.
