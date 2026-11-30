@@ -8,6 +8,10 @@ function ArrowIcon() {
   );
 }
 
+function SampleTag() {
+  return <span className="sample-tag">Sample data</span>;
+}
+
 function ProjectPreview({ project }: { project: Project }) {
   if (project.preview === "gala") {
     return (
@@ -18,11 +22,11 @@ function ProjectPreview({ project }: { project: Project }) {
           <span>Delivered</span>
         </div>
         <div className="comparison-grid">
-          <figure>
-            <img src="/gala/gala-wireframe-homepage.jpg" alt="Requested Gala Productions homepage wireframe" />
+          <figure data-fallback="Wireframe">
+            <img src="/gala/gala-wireframe-homepage.jpg" loading="lazy" alt="Requested Gala Productions homepage wireframe" />
           </figure>
-          <figure>
-            <img src="/gala/gala-final-homepage.jpg" alt="Final Gala Productions homepage" />
+          <figure data-fallback="Final site">
+            <img src="/gala/gala-final-homepage.jpg" loading="lazy" alt="Final Gala Productions homepage" />
           </figure>
         </div>
         <div className="comparison-notes">
@@ -39,7 +43,7 @@ function ProjectPreview({ project }: { project: Project }) {
       <div className="product-ui known-state-ui" aria-hidden="true">
         <div className="ui-topline">
           <span>Known State</span>
-          <i />
+          <SampleTag />
         </div>
         <div className="metric-row">
           <div><small>YTD spend</small><strong>$12,840</strong></div>
@@ -61,7 +65,7 @@ function ProjectPreview({ project }: { project: Project }) {
   if (project.preview === "job-watch") {
     return (
       <div className="product-ui job-watch-ui" aria-hidden="true">
-        <div className="ui-topline"><span>Priority queue</span><i /></div>
+        <div className="ui-topline"><span>Priority queue</span><SampleTag /></div>
         <div className="job-row"><b>92</b><span><strong>Systems Engineer</strong><small>Strong fit · Remote</small></span><em>Review</em></div>
         <div className="job-row"><b>87</b><span><strong>IT Automation Lead</strong><small>Good fit · Hybrid</small></span><em>Saved</em></div>
         <div className="job-row muted"><b>74</b><span><strong>Platform Support</strong><small>Possible fit · Remote</small></span><em>New</em></div>
@@ -71,7 +75,7 @@ function ProjectPreview({ project }: { project: Project }) {
 
   return (
     <div className="product-ui home-ledger-ui" aria-hidden="true">
-      <div className="ui-topline"><span>Current cycle</span><i /></div>
+      <div className="ui-topline"><span>Current cycle</span><SampleTag /></div>
       <div className="cash-figure"><small>Available cash</small><strong>$2,184.63</strong><span>through September 7</span></div>
       <div className="ledger-bars">
         <div><span>Income</span><i style={{ width: "88%" }} /></div>
@@ -127,6 +131,8 @@ export default function Home() {
         <div>
           <a href="#projects">Projects</a>
           <a href="https://github.com/MichaelLambert78" target="_blank" rel="noreferrer">GitHub <ArrowIcon /></a>
+          <a href="https://www.linkedin.com/in/mike-lambert2/" target="_blank" rel="noreferrer">LinkedIn <ArrowIcon /></a>
+          <a href="mailto:mjl4878@gmail.com">Email</a>
         </div>
       </nav>
 
@@ -180,8 +186,12 @@ export default function Home() {
           <h2>Thoughtful software.<br />Practical outcomes.</h2>
         </div>
         <div className="footer-note">
-          <p>Designed, developed, deployed, and maintained by Mike Lambert.</p>
-          <a href="https://github.com/MichaelLambert78" target="_blank" rel="noreferrer">github.com/MichaelLambert78 <ArrowIcon /></a>
+          <p>Designed, developed, deployed, and maintained by Mike Lambert. Open to conversations about systems, automation, and product work.</p>
+          <div className="footer-links">
+            <a href="mailto:mjl4878@gmail.com">mjl4878@gmail.com <ArrowIcon /></a>
+            <a href="https://www.linkedin.com/in/mike-lambert2/" target="_blank" rel="noreferrer">linkedin.com/in/mike-lambert2 <ArrowIcon /></a>
+            <a href="https://github.com/MichaelLambert78" target="_blank" rel="noreferrer">github.com/MichaelLambert78 <ArrowIcon /></a>
+          </div>
         </div>
       </footer>
     </main>
