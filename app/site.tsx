@@ -5,6 +5,10 @@ import {
   KnownStateDashboard,
   KnownStateFlow,
   KnownStateQueue,
+  MariahContact,
+  MariahDelivery,
+  MariahInquiries,
+  MariahTracking,
   QuestboundFight,
   QuestboundHero,
   QuestboundMap,
@@ -240,6 +244,14 @@ export function Preview({ kind, large = false }: { kind: PreviewKind; large?: bo
       return <QuestboundMap />;
     case "questbound-world":
       return <QuestboundWorld />;
+    case "mariah-inquiries":
+      return <MariahInquiries large={large} />;
+    case "mariah-contact":
+      return <MariahContact />;
+    case "mariah-tracking":
+      return <MariahTracking />;
+    case "mariah-delivery":
+      return <MariahDelivery />;
     case "gala-compare":
       return (
         <div className={`${cls} gala`} aria-label="Gala Productions wireframe and final website comparison">
