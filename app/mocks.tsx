@@ -292,3 +292,74 @@ export function QuestboundMap() {
     </div>
   );
 }
+
+/* ---------------- Mariah Films (warm ivory, charcoal, muted gold) ---------------- */
+
+const mfInquiries = [
+  { name: "Sample Theatre Co.", what: "Photography · Spring production", when: "Today", status: "New" },
+  { name: "Example Band", what: "Video · Live show", when: "Yesterday", status: "Contacted" },
+  { name: "Sample Family", what: "Photography · Group portraits", when: "Monday", status: "Booked" },
+  { name: "Example Arts Center", what: "Graphic design · Program", when: "Last week", status: "Completed" },
+];
+
+export function MariahInquiries({ large }: { large: boolean }) {
+  return (
+    <div className={`mf app-mock${large ? " is-large" : ""}`} aria-hidden="true">
+      <div className="mf-top">
+        <span className="mf-logo">Studio</span>
+        {large && <span className="mf-nav"><span>Projects</span><span className="on">Inquiries</span><span>Calendar</span><span>Stats</span><span>Deliverables</span></span>}
+        <Sample />
+      </div>
+      <div className="mf-body">
+        <b className="mf-title">Inquiries</b>
+        {mfInquiries.slice(0, large ? 4 : 3).map((q) => (
+          <div className="mf-row" key={q.name}>
+            <span><b>{q.name}</b><small>{q.what}</small></span>
+            {large && <small className="mf-when">{q.when}</small>}
+            <i className={`mf-status ${q.status.toLowerCase()}`}>{q.status}</i>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function MariahTracking() {
+  return (
+    <div className="mf app-mock" aria-hidden="true">
+      <div className="mf-top"><span className="mf-logo">New inquiry</span><Sample /></div>
+      <div className="mf-body">
+        <div className="mf-row"><span><b>Form checked</b><small>Name, email, message and consent</small></span><i className="mf-status booked">Done</i></div>
+        <div className="mf-row"><span><b>Duplicate check</b><small>No earlier match found</small></span><i className="mf-status booked">Done</i></div>
+        <div className="mf-row"><span><b>Saved to the list</b><small>Status set to New</small></span><i className="mf-status booked">Done</i></div>
+        <div className="mf-row"><span><b>Owner alerted</b><small>Email and Discord</small></span><i className="mf-status booked">Sent</i></div>
+      </div>
+    </div>
+  );
+}
+
+export function MariahContact() {
+  return (
+    <div className="mf app-mock" aria-hidden="true">
+      <div className="mf-top"><span className="mf-logo">Book a time</span></div>
+      <div className="mf-body">
+        <div className="mf-row"><span><small>Online</small><b>15-minute Google Meet</b></span><span className="mf-btn">Choose</span></div>
+        <div className="mf-row"><span><small>In person</small><b>30-minute session</b></span><span className="mf-btn">Choose</span></div>
+        <div className="mf-row"><span><small>In person</small><b>1-hour session</b></span><span className="mf-btn">Choose</span></div>
+      </div>
+    </div>
+  );
+}
+
+export function MariahDelivery() {
+  return (
+    <div className="mf app-mock" aria-hidden="true">
+      <div className="mf-top"><span className="mf-logo">Your files are ready</span><Sample /></div>
+      <div className="mf-body">
+        <small>Photos</small>
+        <div className="mf-tiles"><i /><i /><i /><i /></div>
+        <div className="mf-row"><span><b>Program design</b><small>Graphics · PDF</small></span><span className="mf-btn">Download</span></div>
+      </div>
+    </div>
+  );
+}

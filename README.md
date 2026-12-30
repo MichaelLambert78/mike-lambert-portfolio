@@ -12,6 +12,8 @@ self-hosted site and is served from my own infrastructure through Nginx.
 - **Known State** — business expense, receipt, and sales workflow automation
 - **Job Watch** — job-search ingestion, scoring, and application tracking
 - **HomeLedger** — household cash-flow and bill-cycle planning
+- **Mariah Films** — photography and video business website with inquiry
+  automation and a private dashboard
 - **Gala Productions** — responsive WordPress client build translated from a
   supplied wireframe
 
