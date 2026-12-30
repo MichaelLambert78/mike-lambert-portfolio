@@ -62,6 +62,23 @@ test("links the homepage to each case study", async () => {
   }
 });
 
+test("lists client work first on the homepage", async () => {
+  const html = await (await renderPortfolio()).text();
+  const grid = html.slice(html.indexOf('id="work"'), html.indexOf('id="capabilities"'));
+  const order = [...grid.matchAll(/class="work-card" href="\/work\/([^/]+)\/"/g)].map((match) => match[1]);
+  assert.deepEqual(order.slice(0, 3), ["gala-productions", "mariah-films", "known-state"]);
+});
+
+test("renders the local business page", async () => {
+  const response = await renderPortfolio("/local-businesses");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /<title>Websites for local businesses — Mike Lambert<\/title>/);
+  assert.match(html, /href="\/samples\/repair-shop\/"/);
+  assert.match(html, /mailto:/);
+  assert.match(await (await renderPortfolio()).text(), /href="\/local-businesses\/"/);
+});
+
 test("emits the production brand assets", async () => {
   const assets = [
     "../dist/client/brand/ml-logo-192.png",
@@ -69,6 +86,8 @@ test("emits the production brand assets", async () => {
     "../dist/client/brand/ml-favicon-32.png",
     "../dist/client/brand/ml-apple-touch-icon.png",
     "../dist/client/fonts/space-grotesk-latin-var.woff2",
+    "../dist/client/samples/repair-shop/index.html",
+    "../dist/client/samples/repair-shop/preview.webp",
     "../dist/client/questbound/old-road.webp",
     "../dist/client/questbound/exploration.webp",
   ];

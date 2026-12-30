@@ -59,6 +59,7 @@ export type PreviewKind =
   | "mariah-tracking"
   | "mariah-delivery"
   | "gala-compare"
+  | "gala-final"
   | "gala-structure";
 
 export type Project = {
@@ -85,7 +86,106 @@ export type Project = {
   linkLabel?: string;
 };
 
+// Client work first, then business tools, then personal projects.
 export const projects: Project[] = [
+  {
+    slug: "gala-productions",
+    name: "Gala Productions",
+    category: "Client web build",
+    status: "Live client site",
+    summary: "From a sparse wireframe to a maintainable production site.",
+    tagline:
+      "A complete visual and content rebuild for a New York event-production company, translated from a supplied wireframe into a polished, responsive WordPress site.",
+    role: "Design and build",
+    timeline: "2026",
+    platform: "WordPress",
+    stack: ["WordPress", "WPBakery", "HTML", "CSS", "Responsive UX"],
+    capabilities: ["product", "client"],
+    hero: "gala-compare",
+    tint: "mist",
+    challenge: [
+      "The client supplied a sparse wireframe. They needed a production site with a stronger visual hierarchy, clearer service paths and venue discovery, which they could maintain themselves.",
+    ],
+    approach: [
+      "Translate the wireframe at high fidelity, then build an editorial system in WordPress so the client can add venues and services without a developer.",
+    ],
+    features: [
+      {
+        label: "Wireframe to site",
+        title: "A sketch became a brand",
+        body: "High-fidelity responsive translation of the supplied wireframe, with stronger hierarchy and service paths.",
+        preview: "gala-compare",
+      },
+      {
+        label: "Content system",
+        title: "Built for the client to run",
+        body: "Venue architecture, service galleries and performance tuning, followed by a clean handoff.",
+        preview: "gala-structure",
+      },
+    ],
+    before: ["Sparse planning wireframe", "No clear service paths", "Hard to update"],
+    after: ["Polished responsive site", "Venue discovery and galleries", "Client-editable content"],
+    results: [
+      { value: "Live", label: "production client site" },
+      { value: "Responsive", label: "built for phone, tablet and desktop" },
+      { value: "Handoff", label: "client maintains it" },
+    ],
+    demoUrl: "https://gala-productions.com/",
+    linkLabel: "View live site",
+  },
+  {
+    slug: "mariah-films",
+    name: "Mariah Films",
+    category: "Web build + automation",
+    status: "Live site",
+    summary: "A photography and video site that keeps every inquiry in one place.",
+    tagline:
+      "A photography and video business website where every inquiry is checked, saved and sent to the owner automatically, and clients can pick a time to meet.",
+    role: "Design, build, operate",
+    timeline: "2026",
+    platform: "WordPress, self-hosted",
+    stack: ["WordPress", "PHP", "n8n", "PostgreSQL", "Discord"],
+    capabilities: ["product", "data", "automation", "ops", "client"],
+    hero: "mariah-inquiries",
+    tint: "sand",
+    challenge: [
+      "Mariah Films covers photography, video, theatre and graphic design. The site had to show all four clearly and answer pricing questions up front.",
+      "It also had to look after what happens next, so a new inquiry never depends on someone digging through messages.",
+    ],
+    approach: [
+      "Build the portfolio and the office behind it together. Visitors see the work, the prices and two ways to get in touch.",
+      "Behind the scenes, an n8n workflow checks and saves each inquiry, then alerts the owner. A private dashboard shows where every one stands.",
+    ],
+    features: [
+      {
+        label: "Inquiries",
+        title: "Every message lands in one list",
+        body: "A visitor fills in a short form and sees a confirmation when it goes through. The system checks for duplicates, saves the inquiry, and sends an email and a Discord alert.",
+        preview: "mariah-tracking",
+      },
+      {
+        label: "Booking",
+        title: "Pick a time from the site",
+        body: "Visitors can choose a 15-minute video call, a 30-minute session or a 1-hour session. Each choice opens a scheduling page.",
+        preview: "mariah-contact",
+      },
+      {
+        label: "Delivery",
+        title: "Finished work, one private link",
+        body: "Photos and graphics are gathered into a private gallery for the client to download, with an expiry date if needed.",
+        preview: "mariah-delivery",
+      },
+    ],
+    before: ["Copying details out of messages", "Tracking each job by hand", "Checking for repeat inquiries yourself"],
+    after: ["Inquiries saved automatically", "One dashboard with a status for each", "Duplicates checked on arrival"],
+    results: [
+      { value: "Live", label: "portfolio, pricing, inquiries and booking links" },
+      { value: "Connected", label: "form, alerts and dashboard work as one system" },
+      { value: "Adaptable", label: "the same setup can fit another business's services and questions" },
+    ],
+    demoUrl: "https://mariahfilms.waffle-cloud.com/",
+    linkLabel: "View live site",
+  },
   {
     slug: "known-state",
     name: "Known State",
@@ -291,104 +391,6 @@ export const projects: Project[] = [
     ],
     demoUrl: "https://questbound.waffle-cloud.com/",
     linkLabel: "Play the beta",
-  },
-  {
-    slug: "mariah-films",
-    name: "Mariah Films",
-    category: "Web build + automation",
-    status: "Live site",
-    summary: "A photography and video site that keeps every inquiry in one place.",
-    tagline:
-      "A photography and video business website where every inquiry is checked, saved and sent to the owner automatically, and clients can pick a time to meet.",
-    role: "Design, build, operate",
-    timeline: "2026",
-    platform: "WordPress, self-hosted",
-    stack: ["WordPress", "PHP", "n8n", "PostgreSQL", "Discord"],
-    capabilities: ["product", "data", "automation", "ops", "client"],
-    hero: "mariah-inquiries",
-    tint: "sand",
-    challenge: [
-      "Mariah Films covers photography, video, theatre and graphic design. The site had to show all four clearly and answer pricing questions up front.",
-      "It also had to look after what happens next, so a new inquiry never depends on someone digging through messages.",
-    ],
-    approach: [
-      "Build the portfolio and the office behind it together. Visitors see the work, the prices and two ways to get in touch.",
-      "Behind the scenes, an n8n workflow checks and saves each inquiry, then alerts the owner. A private dashboard shows where every one stands.",
-    ],
-    features: [
-      {
-        label: "Inquiries",
-        title: "Every message lands in one list",
-        body: "A visitor fills in a short form and sees a confirmation when it goes through. The system checks for duplicates, saves the inquiry, and sends an email and a Discord alert.",
-        preview: "mariah-tracking",
-      },
-      {
-        label: "Booking",
-        title: "Pick a time from the site",
-        body: "Visitors can choose a 15-minute video call, a 30-minute session or a 1-hour session. Each choice opens a scheduling page.",
-        preview: "mariah-contact",
-      },
-      {
-        label: "Delivery",
-        title: "Finished work, one private link",
-        body: "Photos and graphics are gathered into a private gallery for the client to download, with an expiry date if needed.",
-        preview: "mariah-delivery",
-      },
-    ],
-    before: ["Copying details out of messages", "Tracking each job by hand", "Checking for repeat inquiries yourself"],
-    after: ["Inquiries saved automatically", "One dashboard with a status for each", "Duplicates checked on arrival"],
-    results: [
-      { value: "Live", label: "portfolio, pricing, inquiries and booking links" },
-      { value: "Connected", label: "form, alerts and dashboard work as one system" },
-      { value: "Adaptable", label: "the same setup can fit another business's services and questions" },
-    ],
-    demoUrl: "https://mariahfilms.waffle-cloud.com/",
-    linkLabel: "View live site",
-  },
-  {
-    slug: "gala-productions",
-    name: "Gala Productions",
-    category: "Client web build",
-    status: "Live client site",
-    summary: "From a sparse wireframe to a maintainable production site.",
-    tagline:
-      "A complete visual and content rebuild for a New York event-production company, translated from a supplied wireframe into a polished, responsive WordPress site.",
-    role: "Design and build",
-    timeline: "2026",
-    platform: "WordPress",
-    stack: ["WordPress", "WPBakery", "HTML", "CSS", "Responsive UX"],
-    capabilities: ["product", "client"],
-    hero: "gala-compare",
-    tint: "mist",
-    challenge: [
-      "The client supplied a sparse wireframe. They needed a production site with a stronger visual hierarchy, clearer service paths and venue discovery, which they could maintain themselves.",
-    ],
-    approach: [
-      "Translate the wireframe at high fidelity, then build an editorial system in WordPress so the client can add venues and services without a developer.",
-    ],
-    features: [
-      {
-        label: "Wireframe to site",
-        title: "A sketch became a brand",
-        body: "High-fidelity responsive translation of the supplied wireframe, with stronger hierarchy and service paths.",
-        preview: "gala-compare",
-      },
-      {
-        label: "Content system",
-        title: "Built for the client to run",
-        body: "Venue architecture, service galleries and performance tuning, followed by a clean handoff.",
-        preview: "gala-structure",
-      },
-    ],
-    before: ["Sparse planning wireframe", "No clear service paths", "Hard to update"],
-    after: ["Polished responsive site", "Venue discovery and galleries", "Client-editable content"],
-    results: [
-      { value: "Live", label: "production client site" },
-      { value: "Responsive", label: "built for phone, tablet and desktop" },
-      { value: "Handoff", label: "client maintains it" },
-    ],
-    demoUrl: "https://gala-productions.com/",
-    linkLabel: "View live site",
   },
 ];
 

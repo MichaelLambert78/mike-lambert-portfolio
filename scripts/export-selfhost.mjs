@@ -5,6 +5,8 @@ import process from "node:process";
 const port = 4178;
 const origin = `http://127.0.0.1:${port}`;
 const output = new URL("../selfhost-dist/", import.meta.url);
+// The local business page and its sample as a site of their own, ready for a separate domain.
+const localOutput = new URL("../selfhost-dist-local/", import.meta.url);
 
 const server = spawn(
   process.execPath,
@@ -17,7 +19,7 @@ server.stdout.on("data", (chunk) => { serverOutput += chunk; });
 server.stderr.on("data", (chunk) => { serverOutput += chunk; });
 
 // Case-study pages exported alongside the homepage. Keep in sync with app/projects.ts.
-const caseStudySlugs = ["known-state", "job-watch", "homeledger", "questbound", "mariah-films", "gala-productions"];
+const caseStudySlugs = ["gala-productions", "mariah-films", "known-state", "job-watch", "homeledger", "questbound"];
 
 function toStatic(html) {
   // This portfolio has no client-side state. Removing the Vinext runtime turns
@@ -61,6 +63,22 @@ try {
     await mkdir(dir, { recursive: true });
     await writeFile(new URL("index.html", dir), page);
   }
+
+  const localResponse = await fetch(`${origin}/local-businesses`);
+  if (!localResponse.ok) throw new Error(`/local-businesses/ returned ${localResponse.status}`);
+  const localPage = toStatic(await localResponse.text());
+  if (!localPage.includes("/samples/repair-shop/")) throw new Error("Local business page export verification failed");
+  await mkdir(new URL("local-businesses/", output), { recursive: true });
+  await writeFile(new URL("local-businesses/index.html", output), localPage);
+
+  await rm(localOutput, { recursive: true, force: true });
+  await cp(new URL("../dist/client/", import.meta.url), localOutput, { recursive: true });
+  await writeFile(new URL("index.html", localOutput), localPage);
+  await rm(new URL("questbound/", localOutput), { recursive: true, force: true });
+  const samplePath = new URL("samples/repair-shop/index.html", localOutput);
+  const sample = (await readFile(samplePath, "utf8")).replaceAll('href="/local-businesses/"', 'href="/"');
+  if (sample.includes("/local-businesses/")) throw new Error("Standalone sample page still links to the portfolio path");
+  await writeFile(samplePath, sample);
 
   const written = await readFile(new URL("index.html", output), "utf8");
   if (!written.includes("Gala Productions") || !written.includes("Known State")) {
