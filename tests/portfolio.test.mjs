@@ -75,7 +75,8 @@ test("renders the local business page", async () => {
   const html = await response.text();
   assert.match(html, /<title>Websites for local businesses — Mike Lambert<\/title>/);
   assert.match(html, /href="\/samples\/repair-shop\/"/);
-  assert.match(html, /mailto:/);
+  assert.equal([...html.matchAll(/mailto:mike@northcountywebsites\.com\?subject=/g)].length >= 2, true);
+  assert.doesNotMatch(html, /mailto:(?!mike@northcountywebsites\.com)/);
   assert.match(await (await renderPortfolio()).text(), /href="https:\/\/northcountywebsites\.com\/"/);
 });
 
