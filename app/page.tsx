@@ -1,5 +1,5 @@
 import { capabilities, projects } from "./projects";
-import { ArrowIcon, Preview, SiteFooter, SiteNav } from "./site";
+import { ArrowIcon, localSite, Preview, SiteFooter, SiteNav } from "./site";
 
 export default function Home() {
   return (
@@ -15,7 +15,7 @@ export default function Home() {
         </p>
         <div className="hero-actions">
           <a className="pill dark" href="#work">See the work</a>
-          <a className="pill outline" href="/local-businesses/">Websites for local businesses</a>
+          <a className="pill outline" href={localSite}>Websites for local businesses</a>
         </div>
       </header>
 

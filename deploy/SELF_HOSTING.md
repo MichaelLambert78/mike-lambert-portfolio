@@ -19,6 +19,24 @@ it into `/var/www/portfolio`. Install `deploy/nginx.conf` as the enabled nginx
 site. The existing Cloudflare Tunnel can then route the public portfolio
 hostname to the LXC's port 80.
 
+## The local business site
+
+`northcountywebsites.com` is served by the same container and tunnel. Its files
+are the `northcounty/` folder of the build, so a normal deploy updates both
+sites. The old `/local-businesses/` and `/samples/repair-shop/` addresses on the
+portfolio forward to it.
+
+One-time setup, after adding the domain to the Cloudflare Tunnel with the same
+service as the portfolio:
+
+```bash
+bash deploy/setup-northcounty.sh --dry-run
+bash deploy/setup-northcounty.sh
+```
+
+It adds `deploy/northcountywebsites.nginx.conf` to nginx, reloads it, and takes
+it out again if the portfolio stops answering as before.
+
 ## Updating the live site
 
 Changes go in through pull requests. Once a PR is merged into `main`, put it

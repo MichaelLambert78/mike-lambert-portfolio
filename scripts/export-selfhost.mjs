@@ -5,8 +5,20 @@ import process from "node:process";
 const port = 4178;
 const origin = `http://127.0.0.1:${port}`;
 const output = new URL("../selfhost-dist/", import.meta.url);
-// The local business page and its sample as a site of their own, ready for a separate domain.
-const localOutput = new URL("../selfhost-dist-local/", import.meta.url);
+// The local business page and its sample are a site of their own at localSite.
+// They ship inside the portfolio build so one deploy updates both.
+const localSite = "https://northcountywebsites.com/";
+const localOutput = new URL("northcounty/", output);
+
+// The old portfolio addresses forward to the new domain.
+function redirectPage(target) {
+  return `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>This page has moved</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="refresh" content="0; url=${target}"><link rel="canonical" href="${target}">
+</head><body><p>This page has moved to <a href="${target}">${target}</a></p></body></html>
+`;
+}
 
 const server = spawn(
   process.execPath,
@@ -66,19 +78,22 @@ try {
 
   const localResponse = await fetch(`${origin}/local-businesses`);
   if (!localResponse.ok) throw new Error(`/local-businesses/ returned ${localResponse.status}`);
-  const localPage = toStatic(await localResponse.text());
+  // Count visits separately from the portfolio's own home page.
+  const localPage = toStatic(await localResponse.text())
+    .replace("data-goatcounter=", `data-goatcounter-settings='{"path":"/northcounty/"}' data-goatcounter=`);
   if (!localPage.includes("/samples/repair-shop/")) throw new Error("Local business page export verification failed");
-  await mkdir(new URL("local-businesses/", output), { recursive: true });
-  await writeFile(new URL("local-businesses/index.html", output), localPage);
 
-  await rm(localOutput, { recursive: true, force: true });
   await cp(new URL("../dist/client/", import.meta.url), localOutput, { recursive: true });
-  await writeFile(new URL("index.html", localOutput), localPage);
   await rm(new URL("questbound/", localOutput), { recursive: true, force: true });
+  await writeFile(new URL("index.html", localOutput), localPage);
   const samplePath = new URL("samples/repair-shop/index.html", localOutput);
   const sample = (await readFile(samplePath, "utf8")).replaceAll('href="/local-businesses/"', 'href="/"');
-  if (sample.includes("/local-businesses/")) throw new Error("Standalone sample page still links to the portfolio path");
+  if (sample.includes("/local-businesses/")) throw new Error("Sample page still links to the old path");
   await writeFile(samplePath, sample);
+
+  await mkdir(new URL("local-businesses/", output), { recursive: true });
+  await writeFile(new URL("local-businesses/index.html", output), redirectPage(localSite));
+  await writeFile(new URL("samples/repair-shop/index.html", output), redirectPage(`${localSite}samples/repair-shop/`));
 
   const written = await readFile(new URL("index.html", output), "utf8");
   if (!written.includes("Gala Productions") || !written.includes("Known State")) {

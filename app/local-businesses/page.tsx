@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { ArrowIcon, contact, Preview, SiteFooter } from "../site";
+import { ArrowIcon, contact, localSite, Preview, SiteFooter } from "../site";
 
-// This page and /samples/repair-shop/ stand on their own so they can move to
-// another domain. Links to the rest of the portfolio are absolute on purpose.
+// The export publishes this page as the home page of northcountywebsites.com,
+// with /samples/repair-shop/ beside it. Links to the portfolio are absolute on purpose.
 const portfolio = "https://projects.waffle-cloud.com";
 
 const title = "Websites for local businesses — Mike Lambert";
@@ -12,7 +12,8 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
-  openGraph: { title, description, type: "website" },
+  alternates: { canonical: localSite },
+  openGraph: { title, description, type: "website", url: localSite },
 };
 
 const email = `${contact.email}?subject=${encodeURIComponent("A website for my business")}`;
