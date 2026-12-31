@@ -82,6 +82,17 @@ test("renders the local business page", async () => {
   assert.match(await (await renderPortfolio()).text(), /href="https:\/\/northcountywebsites\.com\/"/);
 });
 
+test("renders the privacy page, linked only from the local business site", async () => {
+  const response = await renderPortfolio("/privacy");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /<title>Privacy — Mike Lambert, North County Websites<\/title>/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/northcountywebsites\.com\/privacy\/"/);
+  assert.doesNotMatch(html, /mailto:(?!mike@northcountywebsites\.com)/);
+  assert.match(await (await renderPortfolio("/local-businesses")).text(), /href="\/privacy\/"/);
+  assert.doesNotMatch(await (await renderPortfolio()).text(), /href="\/privacy\/"/);
+});
+
 test("emits the production brand assets", async () => {
   const assets = [
     "../dist/client/brand/ml-logo-192.png",

@@ -83,9 +83,19 @@ try {
     .replace("data-goatcounter=", `data-goatcounter-settings='{"path":"/northcounty/"}' data-goatcounter=`);
   if (!localPage.includes("/samples/repair-shop/")) throw new Error("Local business page export verification failed");
 
+  const privacyResponse = await fetch(`${origin}/privacy`);
+  if (!privacyResponse.ok) throw new Error(`/privacy/ returned ${privacyResponse.status}`);
+  const privacyPage = toStatic(await privacyResponse.text())
+    .replace("data-goatcounter=", `data-goatcounter-settings='{"path":"/northcounty/privacy/"}' data-goatcounter=`);
+  if (!localPage.includes('href="/privacy/"') || !privacyPage.includes("When you pay me")) {
+    throw new Error("Privacy page export verification failed");
+  }
+
   await cp(new URL("../dist/client/", import.meta.url), localOutput, { recursive: true });
   await rm(new URL("questbound/", localOutput), { recursive: true, force: true });
   await writeFile(new URL("index.html", localOutput), localPage);
+  await mkdir(new URL("privacy/", localOutput), { recursive: true });
+  await writeFile(new URL("privacy/index.html", localOutput), privacyPage);
   const samplePath = new URL("samples/repair-shop/index.html", localOutput);
   const sample = (await readFile(samplePath, "utf8")).replaceAll('href="/local-businesses/"', 'href="/"');
   if (sample.includes("/local-businesses/")) throw new Error("Sample page still links to the old path");

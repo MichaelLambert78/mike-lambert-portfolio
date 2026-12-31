@@ -1,0 +1,113 @@
+import type { Metadata } from "next";
+import { localSite, SiteFooter } from "../site";
+
+// The export publishes this page as northcountywebsites.com/privacy/. It covers
+// that site only, so links home are absolute on purpose.
+const title = "Privacy — Mike Lambert, North County Websites";
+const description = "What information I receive when you visit, email or pay me, and what I do with it.";
+const url = `${localSite}privacy/`;
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: url },
+  openGraph: { title, description, type: "website", url },
+};
+
+const address = "mike@northcountywebsites.com";
+const email = `mailto:${address}?subject=${encodeURIComponent("A privacy question")}`;
+
+export default function Privacy() {
+  return (
+    <main id="top">
+      <nav className="site-nav" aria-label="Primary navigation">
+        <a className="brand" href={localSite} aria-label="Mike Lambert, home page">
+          <img src="/brand/ml-logo-192.png" alt="" width={36} height={36} />
+          <span>Mike Lambert</span>
+        </a>
+        <div className="nav-links">
+          <a href={`${localSite}#prices`}>Prices</a>
+          <a href={`${localSite}#sites`}>Sites I&apos;ve built</a>
+          <a className="pill dark" href="#contact">Contact</a>
+        </div>
+      </nav>
+
+      <article className="wrap policy">
+        <h1>Privacy</h1>
+        <p className="lede">
+          I&apos;m Mike Lambert, and I run North County Websites. This page explains what information I receive when
+          you visit this site, email me or pay me, and what I do with it.
+        </p>
+        <p className="policy-date">Effective December 31, 2026</p>
+
+        <h2>When you visit</h2>
+        <p>
+          This site has no accounts, contact forms or ads. I count visits with a tool I run myself. It records the page, the site
+          you came from, your browser, device type, screen size, language and approximate location. It doesn&apos;t
+          save your IP address or use cookies.
+        </p>
+        <p>
+          Cloudflare delivers and protects the site, so it handles technical details such as your IP address. It also
+          measures visits and page speed for me without cookies. It may set a security cookie if it needs to check that
+          a visitor is a real person.
+        </p>
+        <p>
+          Neither count follows you to other websites, so the site works the same if your browser sends a Do Not Track
+          signal.
+        </p>
+
+        <h2>When you email me</h2>
+        <p>
+          I receive your email address and whatever you write. My email is hosted by Google. I use your message to
+          reply and to do the work you ask for, and I may keep notes about our conversation.
+        </p>
+
+        <h2>If I email you first</h2>
+        <p>
+          I sometimes write to local businesses. I keep a record of the business name, the contact details it has made
+          public, and when I wrote. Tell me you&apos;d rather not hear from me and I&apos;ll stop. I&apos;ll keep just
+          enough to make sure I don&apos;t write again.
+        </p>
+
+        <h2>When you pay me</h2>
+        <p>
+          Card payments go through Stripe&apos;s own pages. I never see or store your full card number. Stripe tells me
+          who paid, how much and when, along with the contact details you enter.{" "}
+          <a href="https://stripe.com/privacy">Stripe&apos;s privacy policy</a> covers what it does with your
+          information.
+        </p>
+        <p>I keep invoices and payment records for my bookkeeping and taxes.</p>
+
+        <h2>Where it&apos;s kept and who sees it</h2>
+        <p>
+          Invoices, contact notes and bookkeeping records are on systems I run myself. Google, Stripe and Cloudflare
+          handle information as described above. I also get reminders through a messaging service, and those can include
+          a business name.
+        </p>
+        <p>
+          I don&apos;t sell your information or share it for advertising. I would share it if the law required me to,
+          or with someone who helps me with my taxes.
+        </p>
+
+        <h2>Seeing, correcting or deleting it</h2>
+        <p>
+          Email <a href={email}>{address}</a> and I&apos;ll tell you what I have about you, correct it or delete it. I
+          may need to keep some records, such as invoices, for taxes. I keep other information only as long as I need it
+          for the reasons on this page.
+        </p>
+
+        <h2>Changes</h2>
+        <p>If I change how I handle information, I&apos;ll update this page and the date at the top.</p>
+      </article>
+
+      <SiteFooter
+        title="Have a question about this?"
+        text={`Write to ${address} and I'll answer it myself.`}
+        action="Email me"
+        email={email}
+        link={{ href: localSite, label: "Back to the home page" }}
+        privacy
+      />
+    </main>
+  );
+}
