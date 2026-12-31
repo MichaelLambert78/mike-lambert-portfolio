@@ -121,7 +121,9 @@ node -e 'const [a,b]=process.versions.node.split(".").map(Number);process.exit(a
 
 # --- 1. Is the PR merged? -------------------------------------------------
 say "Getting the latest main from GitHub"
-timeout 90 git fetch --quiet origin main || fail "couldn't reach GitHub (git fetch failed or took too long)"
+# --foreground lets ssh ask for a key passphrase; without it the question is
+# hidden and the fetch hangs until the time limit.
+timeout --foreground 90 git fetch --quiet origin main || fail "couldn't reach GitHub (git fetch failed or took longer than 90 seconds)"
 
 merge=$(git log origin/main --format='%h %s' -E \
           --grep="^Merge pull request #$PR from" --grep="\(#$PR\)$" | head -1)
