@@ -1,7 +1,8 @@
 // Public portfolio content.
 //
-// Every screen, figure and record shown on the site is SAMPLE data. Real
-// project data is private and must never be committed to this public repo.
+// App and dashboard screens show SAMPLE data. Real project data is private and
+// must never be committed to this public repo. Screenshots of public client
+// pages (Gala Productions, Mariah Films) are the only real screens.
 // Results are qualitative on purpose: no invented figures.
 
 export type CapabilityId =
@@ -36,6 +37,8 @@ export type Feature = {
   preview: PreviewKind;
 };
 
+export type Decision = { title: string; body: string };
+
 export type Result = { value: string; label: string };
 
 export type PreviewKind =
@@ -55,8 +58,11 @@ export type PreviewKind =
   | "questbound-map"
   | "questbound-world"
   | "mariah-inquiries"
-  | "mariah-contact"
-  | "mariah-tracking"
+  | "mariah-home"
+  | "mariah-work"
+  | "mariah-project"
+  | "mariah-pricing"
+  | "mariah-booking"
   | "mariah-delivery"
   | "gala-compare"
   | "gala-final"
@@ -79,6 +85,7 @@ export type Project = {
   challenge: string[];
   approach: string[];
   features: Feature[];
+  decisions?: Decision[];
   before: string[];
   after: string[];
   results: Result[];
@@ -88,6 +95,91 @@ export type Project = {
 
 // Client work first, then business tools, then personal projects.
 export const projects: Project[] = [
+  {
+    slug: "mariah-films",
+    name: "Mariah Films",
+    category: "Web build + automation",
+    status: "Live site",
+    summary: "A custom portfolio site for a photographer and videographer, with the inquiry desk built in.",
+    tagline:
+      "A custom website for a photography, video and design business. It shows the work, answers the price question, takes inquiries and bookings, and gives the owner one private place to run it all.",
+    role: "Design, build, operate",
+    timeline: "November to December 2026",
+    platform: "WordPress, self-hosted",
+    stack: ["WordPress", "PHP", "JavaScript", "n8n", "PostgreSQL"],
+    capabilities: ["product", "data", "automation", "ops", "client"],
+    hero: "mariah-home",
+    tint: "sand",
+    challenge: [
+      "Mariah Films covers photography, video, theatre and graphic design. The earlier site ran on an off-the-shelf theme, and one project can involve several of those at once.",
+      "The new site had to let the images lead, tell visitors what things cost, and make it easy to get in touch. It also had to be simple to run, because the owner is usually behind a camera and not at a desk.",
+    ],
+    approach: [
+      "I built a custom WordPress theme and a companion plugin. The theme controls how the site looks. The plugin holds the projects, galleries and credits, so the design can change later without touching the work itself.",
+      "Each section was reviewed on a private test copy before it went live. Then I connected the contact form to an automated workflow, so an inquiry is saved and the owner is alerted without anyone copying details around.",
+    ],
+    features: [
+      {
+        label: "Portfolio",
+        title: "Every project, easy to find",
+        body: "The Work page holds the full archive. Visitors can search it, sort it, or filter by photography, video, theatre or graphic design.",
+        preview: "mariah-work",
+      },
+      {
+        label: "Project pages",
+        title: "Photos shown whole, not cropped",
+        body: "Each project gets its own page with the story, a gallery that keeps every photo's full shape, and a full-screen viewer. Video, design work, theatre details and credits appear only when a project has them.",
+        preview: "mariah-project",
+      },
+      {
+        label: "Pricing",
+        title: "Answers before the first email",
+        body: "Services, rates and what is included are on one page, so people get in touch already knowing roughly what a job costs.",
+        preview: "mariah-pricing",
+      },
+      {
+        label: "Booking",
+        title: "Two clear ways to start",
+        body: "Visitors can send an inquiry or book a time. Booking offers a 15-minute video call, a 30-minute session or a 1-hour session, and each one opens its own scheduling page.",
+        preview: "mariah-booking",
+      },
+      {
+        label: "Inquiries",
+        title: "Nothing gets lost after Send",
+        body: "The form is checked, repeat submissions are caught, and the inquiry is saved. The owner gets an email and a Discord alert, then follows each one from New to Booked or Completed on a private dashboard.",
+        preview: "mariah-inquiries",
+      },
+      {
+        label: "Client delivery",
+        title: "Finished work, one private link",
+        body: "Photos and graphics go into a protected gallery for that client to view and download, with an expiry date if needed.",
+        preview: "mariah-delivery",
+      },
+    ],
+    decisions: [
+      {
+        title: "Large photos take care of themselves",
+        body: "The site accepts camera files up to 40 MB, then resizes and converts them for the web. There is no separate step to remember before uploading.",
+      },
+      {
+        title: "The homepage is chosen by hand",
+        body: "The owner picks which projects appear and in what order. The newest job is not always the best first impression.",
+      },
+      {
+        title: "Visitor stats without tracking people",
+        body: "The private dashboard shows page views and popular projects. It stores totals only, with no visitor profiles or IP addresses.",
+      },
+    ],
+    before: ["Off-the-shelf theme", "Inquiry details copied by hand", "Photos resized before uploading"],
+    after: ["Custom design built around the work", "Inquiries saved, with alerts sent", "Photos resized automatically"],
+    results: [
+      { value: "60 projects", label: "in one searchable archive" },
+      { value: "4 disciplines", label: "photography, video, theatre and graphic design" },
+      { value: "1 dashboard", label: "for projects, inquiries, scheduling, stats and deliveries" },
+    ],
+    demoUrl: "https://mariahfilms.waffle-cloud.com/",
+    linkLabel: "View live site",
+  },
   {
     slug: "gala-productions",
     name: "Gala Productions",
@@ -131,59 +223,6 @@ export const projects: Project[] = [
       { value: "Handoff", label: "client maintains it" },
     ],
     demoUrl: "https://gala-productions.com/",
-    linkLabel: "View live site",
-  },
-  {
-    slug: "mariah-films",
-    name: "Mariah Films",
-    category: "Web build + automation",
-    status: "Live site",
-    summary: "A photography and video site that keeps every inquiry in one place.",
-    tagline:
-      "A photography and video business website where every inquiry is checked, saved and sent to the owner automatically, and clients can pick a time to meet.",
-    role: "Design, build, operate",
-    timeline: "2026",
-    platform: "WordPress, self-hosted",
-    stack: ["WordPress", "PHP", "n8n", "PostgreSQL", "Discord"],
-    capabilities: ["product", "data", "automation", "ops", "client"],
-    hero: "mariah-inquiries",
-    tint: "sand",
-    challenge: [
-      "Mariah Films covers photography, video, theatre and graphic design. The site had to show all four clearly and answer pricing questions up front.",
-      "It also had to look after what happens next, so a new inquiry never depends on someone digging through messages.",
-    ],
-    approach: [
-      "Build the portfolio and the office behind it together. Visitors see the work, the prices and two ways to get in touch.",
-      "Behind the scenes, an n8n workflow checks and saves each inquiry, then alerts the owner. A private dashboard shows where every one stands.",
-    ],
-    features: [
-      {
-        label: "Inquiries",
-        title: "Every message lands in one list",
-        body: "A visitor fills in a short form and sees a confirmation when it goes through. The system checks for duplicates, saves the inquiry, and sends an email and a Discord alert.",
-        preview: "mariah-tracking",
-      },
-      {
-        label: "Booking",
-        title: "Pick a time from the site",
-        body: "Visitors can choose a 15-minute video call, a 30-minute session or a 1-hour session. Each choice opens a scheduling page.",
-        preview: "mariah-contact",
-      },
-      {
-        label: "Delivery",
-        title: "Finished work, one private link",
-        body: "Photos and graphics are gathered into a private gallery for the client to download, with an expiry date if needed.",
-        preview: "mariah-delivery",
-      },
-    ],
-    before: ["Copying details out of messages", "Tracking each job by hand", "Checking for repeat inquiries yourself"],
-    after: ["Inquiries saved automatically", "One dashboard with a status for each", "Duplicates checked on arrival"],
-    results: [
-      { value: "Live", label: "portfolio, pricing, inquiries and booking links" },
-      { value: "Connected", label: "form, alerts and dashboard work as one system" },
-      { value: "Adaptable", label: "the same setup can fit another business's services and questions" },
-    ],
-    demoUrl: "https://mariahfilms.waffle-cloud.com/",
     linkLabel: "View live site",
   },
   {

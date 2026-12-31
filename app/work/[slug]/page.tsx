@@ -90,6 +90,20 @@ export default async function CaseStudy({ params }: Props) {
         </div>
       </section>
 
+      {project.decisions && (
+        <section className="wrap section">
+          <h2>Decisions that shaped it</h2>
+          <div className="decisions">
+            {project.decisions.map((decision) => (
+              <div key={decision.title}>
+                <h3>{decision.title}</h3>
+                <p>{decision.body}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       <section className="wrap section">
         <h2>Before and after</h2>
         <div className="before-after">

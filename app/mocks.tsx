@@ -324,33 +324,6 @@ export function MariahInquiries({ large }: { large: boolean }) {
   );
 }
 
-export function MariahTracking() {
-  return (
-    <div className="mf app-mock" aria-hidden="true">
-      <div className="mf-top"><span className="mf-logo">New inquiry</span><Sample /></div>
-      <div className="mf-body">
-        <div className="mf-row"><span><b>Form checked</b><small>Name, email, message and consent</small></span><i className="mf-status booked">Done</i></div>
-        <div className="mf-row"><span><b>Duplicate check</b><small>No earlier match found</small></span><i className="mf-status booked">Done</i></div>
-        <div className="mf-row"><span><b>Saved to the list</b><small>Status set to New</small></span><i className="mf-status booked">Done</i></div>
-        <div className="mf-row"><span><b>Owner alerted</b><small>Email and Discord</small></span><i className="mf-status booked">Sent</i></div>
-      </div>
-    </div>
-  );
-}
-
-export function MariahContact() {
-  return (
-    <div className="mf app-mock" aria-hidden="true">
-      <div className="mf-top"><span className="mf-logo">Book a time</span></div>
-      <div className="mf-body">
-        <div className="mf-row"><span><small>Online</small><b>15-minute Google Meet</b></span><span className="mf-btn">Choose</span></div>
-        <div className="mf-row"><span><small>In person</small><b>30-minute session</b></span><span className="mf-btn">Choose</span></div>
-        <div className="mf-row"><span><small>In person</small><b>1-hour session</b></span><span className="mf-btn">Choose</span></div>
-      </div>
-    </div>
-  );
-}
-
 export function MariahDelivery() {
   return (
     <div className="mf app-mock" aria-hidden="true">

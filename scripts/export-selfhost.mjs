@@ -31,7 +31,7 @@ server.stdout.on("data", (chunk) => { serverOutput += chunk; });
 server.stderr.on("data", (chunk) => { serverOutput += chunk; });
 
 // Case-study pages exported alongside the homepage. Keep in sync with app/projects.ts.
-const caseStudySlugs = ["gala-productions", "mariah-films", "known-state", "job-watch", "homeledger", "questbound"];
+const caseStudySlugs = ["mariah-films", "gala-productions", "known-state", "job-watch", "homeledger", "questbound"];
 
 function toStatic(html) {
   // This portfolio has no client-side state. Removing the Vinext runtime turns

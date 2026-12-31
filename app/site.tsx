@@ -5,10 +5,8 @@ import {
   KnownStateDashboard,
   KnownStateFlow,
   KnownStateQueue,
-  MariahContact,
   MariahDelivery,
   MariahInquiries,
-  MariahTracking,
   QuestboundFight,
   QuestboundHero,
   QuestboundMap,
@@ -188,6 +186,14 @@ function HlRemainder() {
   );
 }
 
+function SiteShot({ name, alt, eager = false }: { name: string; alt: string; eager?: boolean }) {
+  return (
+    <div className="site-shot">
+      <img src={`/mariah/${name}.webp`} alt={alt} width={1600} height={1000} loading={eager ? undefined : "lazy"} />
+    </div>
+  );
+}
+
 export function Preview({ kind, large = false }: { kind: PreviewKind; large?: boolean }) {
   const cls = `screen${large ? " screen-large" : ""}`;
 
@@ -264,10 +270,23 @@ export function Preview({ kind, large = false }: { kind: PreviewKind; large?: bo
       return <QuestboundWorld />;
     case "mariah-inquiries":
       return <MariahInquiries large={large} />;
-    case "mariah-contact":
-      return <MariahContact />;
-    case "mariah-tracking":
-      return <MariahTracking />;
+    case "mariah-home":
+      return large ? (
+        <div className="mf-hero">
+          <SiteShot name="home" alt="Mariah Films homepage on a computer" eager />
+          <img className="mf-phone" src="/mariah/phone-home.webp" width={520} height={1125} alt="Mariah Films homepage on a phone" />
+        </div>
+      ) : (
+        <SiteShot name="home" alt="Mariah Films homepage" />
+      );
+    case "mariah-work":
+      return <SiteShot name="work" alt="Mariah Films project archive filtered to theatre" />;
+    case "mariah-project":
+      return <SiteShot name="project" alt="Photo gallery on a Mariah Films project page" />;
+    case "mariah-pricing":
+      return <SiteShot name="pricing" alt="Rate tables on the Mariah Films pricing page" />;
+    case "mariah-booking":
+      return <SiteShot name="booking" alt="Mariah Films booking window with three choices" />;
     case "mariah-delivery":
       return <MariahDelivery />;
     case "gala-compare":

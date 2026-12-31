@@ -9,13 +9,13 @@ self-hosted site and is served from my own infrastructure through Nginx.
 
 ## Featured work
 
-- **Known State** — business expense, receipt, and sales workflow automation
-- **Job Watch** — job-search ingestion, scoring, and application tracking
-- **HomeLedger** — household cash-flow and bill-cycle planning
 - **Mariah Films** — photography and video business website with inquiry
   automation and a private dashboard
 - **Gala Productions** — responsive WordPress client build translated from a
   supplied wireframe
+- **Known State** — business expense, receipt, and sales workflow automation
+- **Job Watch** — job-search ingestion, scoring, and application tracking
+- **HomeLedger** — household cash-flow and bill-cycle planning
 
 The production applications are private because they contain personal or
 business data. Known State has a public demonstration linked from the live
@@ -73,6 +73,9 @@ The Gala Productions wireframe and completed-site comparison images are not
 included in this public repository. See
 [`public/gala/README.md`](public/gala/README.md) for the expected private asset
 names.
+
+The Mariah Films screenshots in `public/mariah/` show public pages. The work in
+them belongs to Mariah Films and is not covered by the MIT License.
 
 ## Repository scope
 
