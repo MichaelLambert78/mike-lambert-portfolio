@@ -77,7 +77,11 @@ test("renders the local business page", async () => {
   assert.match(html, /\/mariah\/home-tall\.webp/);
   assert.doesNotMatch(html, /Sample data/);
   assert.match(html, /href="\/samples\/repair-shop\/"/);
-  assert.equal([...html.matchAll(/mailto:mike@northcountywebsites\.com\?subject=/g)].length >= 2, true);
+  assert.match(html, /mailto:mike@northcountywebsites\.com\?subject=/);
+  assert.match(html, /<form[^>]*action="\/contact\/send"/);
+  for (const field of ["name", "business", "email", "message"]) {
+    assert.match(html, new RegExp(`<(input|textarea)(?=[^>]*required)[^>]*name="${field}"`), field);
+  }
   assert.doesNotMatch(html, /mailto:(?!mike@northcountywebsites\.com)/);
   assert.match(await (await renderPortfolio()).text(), /href="https:\/\/northcountywebsites\.com\/"/);
 });
@@ -100,6 +104,7 @@ test("emits the production brand assets", async () => {
     "../dist/client/brand/ml-favicon-32.png",
     "../dist/client/brand/ml-apple-touch-icon.png",
     "../dist/client/fonts/space-grotesk-latin-var.woff2",
+    "../dist/client/contact-form.js",
     "../dist/client/samples/repair-shop/index.html",
     "../dist/client/samples/repair-shop/preview.webp",
     "../dist/client/mariah/home.webp",

@@ -478,6 +478,28 @@ h1, h2, h3 { font-family: var(--display); color: var(--ink); font-weight: 600; }
 .steps p, .answers p { margin: 0; font-size: 16px; line-height: 1.65; color: var(--muted); }
 .answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px 48px; }
 
+/* Contact form */
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 32px 56px; align-items: start; scroll-margin-top: 16px; }
+.contact h2 { margin: 0 0 16px; font-size: clamp(32px, 4vw, 44px); letter-spacing: -0.025em; line-height: 1.1; }
+.contact p { margin: 0 0 12px; font-size: 17px; line-height: 1.6; color: var(--body); }
+.contact p a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.contact-form { position: relative; display: grid; gap: 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--soft-2); padding: clamp(20px, 3vw, 32px); }
+.contact-form label { display: grid; gap: 8px; font-size: 15px; font-weight: 500; color: var(--ink); }
+.contact-form input, .contact-form textarea { width: 100%; min-height: 48px; padding: 12px 14px; border: 1px solid var(--quiet); border-radius: 10px; background: var(--base); color: var(--ink); font: 400 16px/1.5 var(--sans); }
+.contact-form textarea { resize: vertical; }
+.contact-form :is(input, textarea):focus-visible { outline: 2px solid var(--accent-text); outline-offset: 1px; }
+.contact-form .pill { justify-self: start; border: 0; cursor: pointer; font-family: var(--sans); }
+.contact-form .pill:disabled { opacity: .6; cursor: default; }
+.contact-form .form-status { margin: 0; outline: none; }
+.contact-form .form-status:empty { display: none; }
+.contact-form .form-status:not(:empty) { padding: 14px 16px; border: 1px solid var(--line-strong); border-radius: 10px; color: var(--ink); }
+.contact-form .form-status.bad { border-color: var(--accent-text); }
+.contact-form .form-note { margin: 0; font-size: 14px; color: var(--muted); }
+.form-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.local-footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; padding: 28px 0; font-size: 15px; color: var(--muted); }
+.local-footer a { padding: 10px 0; text-decoration: underline; text-underline-offset: 3px; }
+.local-footer a:hover { color: var(--ink); }
+
 /* Privacy page */
 .policy { padding: 64px 0 0; }
 .policy h1 { margin: 0; font-weight: 700; font-size: clamp(40px, 5.4vw, 64px); line-height: 1.04; letter-spacing: -0.03em; }
