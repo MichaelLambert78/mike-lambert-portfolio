@@ -128,9 +128,9 @@ export default function LocalBusinesses() {
             <span className="read-more">See the project <ArrowIcon /></span>
           </a>
           <a className="work-card" href={`${portfolio}/work/mariah-films/`}>
-            <div className="work-visual"><Preview kind="mariah-inquiries" /></div>
+            <div className="work-visual"><Preview kind="mariah-home" /></div>
             <div className="work-meta"><h3>Mariah Films</h3><span>Photography and video business</span></div>
-            <p>A website that saves every inquiry in one list and alerts the owner. Sample data shown.</p>
+            <p>A website that saves every inquiry in one list and alerts the owner.</p>
             <span className="read-more">See the project <ArrowIcon /></span>
           </a>
         </div>
