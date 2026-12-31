@@ -277,7 +277,9 @@ export function Preview({ kind, large = false }: { kind: PreviewKind; large?: bo
           <img className="mf-phone" src="/mariah/phone-home.webp" width={520} height={1125} alt="Mariah Films homepage on a phone" />
         </div>
       ) : (
-        <SiteShot name="home" alt="Mariah Films homepage" />
+        <div className="shot" data-fallback="Mariah Films">
+          <img src="/mariah/home-tall.webp" alt="Mariah Films homepage" width={960} height={1200} />
+        </div>
       );
     case "mariah-work":
       return <SiteShot name="work" alt="Mariah Films project archive filtered to theatre" />;
