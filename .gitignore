@@ -41,6 +41,7 @@ next-env.d.ts
 /outputs/
 /work/
 /selfhost-dist/
+/selfhost-dist-local/
 /tmp/pdfs/
 
 # Client-owned case-study imagery is used by the private production build but

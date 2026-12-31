@@ -41,26 +41,40 @@ export function SiteNav({ home = false }: { home?: boolean }) {
         <span>Mike Lambert</span>
       </Link>
       <div className="nav-links">
+        <a href="/local-businesses/">Local businesses</a>
         <a href={`${prefix}#work`}>Work</a>
-        <a href={`${prefix}#capabilities`}>Capabilities</a>
+        <a className="nav-optional" href={`${prefix}#capabilities`}>Capabilities</a>
         <a className="pill dark" href={`${prefix}#contact`}>Contact</a>
       </div>
     </nav>
   );
 }
 
-export function SiteFooter() {
+type FooterProps = { title?: string; text?: string; action?: string; email?: string; link?: { href: string; label: string } };
+
+export function SiteFooter({
+  title = "Let's build something useful.",
+  text = "Designed, built, deployed and run by Mike Lambert. Open to conversations about systems, automation and product work.",
+  action,
+  email = contact.email,
+  link,
+}: FooterProps) {
   return (
     <footer className="site-footer" id="contact">
       <div className="wrap footer-inner">
         <div>
-          <h2>Let&apos;s build something useful.</h2>
-          <p>Designed, built, deployed and run by Mike Lambert. Open to conversations about systems, automation and product work.</p>
+          <h2>{title}</h2>
+          <p>{text}</p>
         </div>
         <div className="footer-actions">
-          <a className="pill light" href={contact.email}>Email me</a>
-          <a className="pill outline" href={contact.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowIcon /></a>
-          <a className="pill outline" href={contact.github} target="_blank" rel="noreferrer">GitHub <ArrowIcon /></a>
+          <a className="pill light" href={email}>{action ?? "Email me"}</a>
+          {link && <a className="pill outline" href={link.href}>{link.label} <ArrowIcon /></a>}
+          {!action && (
+            <>
+              <a className="pill outline" href={contact.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowIcon /></a>
+              <a className="pill outline" href={contact.github} target="_blank" rel="noreferrer">GitHub <ArrowIcon /></a>
+            </>
+          )}
         </div>
       </div>
     </footer>
@@ -264,6 +278,12 @@ export function Preview({ kind, large = false }: { kind: PreviewKind; large?: bo
               <img src="/gala/gala-final-homepage.jpg" loading="lazy" alt="Final Gala Productions homepage" />
             </figure>
           </div>
+        </div>
+      );
+    case "gala-final":
+      return (
+        <div className="shot" data-fallback="Gala Productions">
+          <img src="/gala/gala-final-homepage.jpg" alt="Gala Productions homepage" />
         </div>
       );
     case "gala-structure":
