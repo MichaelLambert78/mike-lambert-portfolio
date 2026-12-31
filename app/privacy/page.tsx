@@ -3,7 +3,7 @@ import { localSite, SiteFooter } from "../site";
 
 // The export publishes this page as northcountywebsites.com/privacy/. It covers
 // that site only, so links home are absolute on purpose.
-const title = "Privacy — Mike Lambert, North County Websites";
+const title = "Privacy — North County Websites";
 const description = "What information I receive when you visit, email or pay me, and what I do with it.";
 const url = `${localSite}privacy/`;
 
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: url },
-  openGraph: { title, description, type: "website", url },
+  openGraph: { title, description, type: "website", siteName: "North County Websites", url },
 };
 
 const address = "mike@northcountywebsites.com";
@@ -21,9 +21,9 @@ export default function Privacy() {
   return (
     <main id="top">
       <nav className="site-nav" aria-label="Primary navigation">
-        <a className="brand" href={localSite} aria-label="Mike Lambert, home page">
+        <a className="brand" href={localSite} aria-label="North County Websites, home page">
           <img src="/brand/ml-logo-192.png" alt="" width={36} height={36} />
-          <span>Mike Lambert</span>
+          <span>North County Websites</span>
         </a>
         <div className="nav-links">
           <a href={`${localSite}#prices`}>Prices</a>

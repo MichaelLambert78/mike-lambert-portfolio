@@ -73,7 +73,7 @@ test("renders the local business page", async () => {
   const response = await renderPortfolio("/local-businesses");
   assert.equal(response.status, 200);
   const html = await response.text();
-  assert.match(html, /<title>Websites for local businesses — Mike Lambert<\/title>/);
+  assert.match(html, /<title>Websites for local businesses — North County Websites<\/title>/);
   assert.match(html, /\/mariah\/home-tall\.webp/);
   assert.doesNotMatch(html, /Sample data/);
   assert.match(html, /href="\/samples\/repair-shop\/"/);
@@ -90,7 +90,7 @@ test("renders the privacy page, linked only from the local business site", async
   const response = await renderPortfolio("/privacy");
   assert.equal(response.status, 200);
   const html = await response.text();
-  assert.match(html, /<title>Privacy — Mike Lambert, North County Websites<\/title>/);
+  assert.match(html, /<title>Privacy — North County Websites<\/title>/);
   assert.match(html, /<link rel="canonical" href="https:\/\/northcountywebsites\.com\/privacy\/"/);
   assert.doesNotMatch(html, /mailto:(?!mike@northcountywebsites\.com)/);
   assert.match(await (await renderPortfolio("/local-businesses")).text(), /href="\/privacy\/"/);
