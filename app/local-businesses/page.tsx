@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowIcon, contact, localSite, Preview, SiteFooter } from "../site";
+import { ArrowIcon, localSite, Preview, SiteFooter } from "../site";
 
 // The export publishes this page as the home page of northcountywebsites.com,
 // with /samples/repair-shop/ beside it. Links to the portfolio are absolute on purpose.
@@ -16,7 +16,8 @@ export const metadata: Metadata = {
   openGraph: { title, description, type: "website", url: localSite },
 };
 
-const email = `${contact.email}?subject=${encodeURIComponent("A website for my business")}`;
+const address = "mike@northcountywebsites.com";
+const email = `mailto:${address}?subject=${encodeURIComponent("A website for my business")}`;
 
 export default function LocalBusinesses() {
   return (
@@ -155,7 +156,7 @@ export default function LocalBusinesses() {
 
       <SiteFooter
         title="Want to see one with your name on it?"
-        text="Email me your business name and I'll take it from there."
+        text={`Send your business name to ${address} and I'll take it from there.`}
         action="Email me about a website"
         email={email}
         link={{ href: `${portfolio}/`, label: "See my full portfolio" }}
