@@ -18,6 +18,10 @@ import {
 } from "./mocks";
 import type { PreviewKind } from "./projects";
 
+// The local business page has its own domain. It is served from the same
+// container (see deploy/northcountywebsites.nginx.conf).
+export const localSite = "https://northcountywebsites.com/";
+
 export const contact = {
   email: "mailto:mjl4878@gmail.com",
   linkedin: "https://www.linkedin.com/in/mike-lambert2/",
@@ -41,7 +45,7 @@ export function SiteNav({ home = false }: { home?: boolean }) {
         <span>Mike Lambert</span>
       </Link>
       <div className="nav-links">
-        <a href="/local-businesses/">Local businesses</a>
+        <a href={localSite}>Local businesses</a>
         <a href={`${prefix}#work`}>Work</a>
         <a className="nav-optional" href={`${prefix}#capabilities`}>Capabilities</a>
         <a className="pill dark" href={`${prefix}#contact`}>Contact</a>

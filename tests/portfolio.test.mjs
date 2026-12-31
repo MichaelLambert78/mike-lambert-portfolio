@@ -76,7 +76,7 @@ test("renders the local business page", async () => {
   assert.match(html, /<title>Websites for local businesses — Mike Lambert<\/title>/);
   assert.match(html, /href="\/samples\/repair-shop\/"/);
   assert.match(html, /mailto:/);
-  assert.match(await (await renderPortfolio()).text(), /href="\/local-businesses\/"/);
+  assert.match(await (await renderPortfolio()).text(), /href="https:\/\/northcountywebsites\.com\/"/);
 });
 
 test("emits the production brand assets", async () => {
