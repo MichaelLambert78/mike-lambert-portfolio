@@ -21,8 +21,8 @@ export default function Home() {
 
       <section className="wrap" aria-label="Selected project screens">
         <div className="collage">
+          <Preview kind="mariah-home" />
           <Preview kind="gala-final" />
-          <Preview kind="mariah-inquiries" />
           <Preview kind="known-state-dashboard" />
         </div>
       </section>

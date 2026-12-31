@@ -66,7 +66,7 @@ test("lists client work first on the homepage", async () => {
   const html = await (await renderPortfolio()).text();
   const grid = html.slice(html.indexOf('id="work"'), html.indexOf('id="capabilities"'));
   const order = [...grid.matchAll(/class="work-card" href="\/work\/([^/]+)\/"/g)].map((match) => match[1]);
-  assert.deepEqual(order.slice(0, 3), ["gala-productions", "mariah-films", "known-state"]);
+  assert.deepEqual(order.slice(0, 3), ["mariah-films", "gala-productions", "known-state"]);
 });
 
 test("renders the local business page", async () => {
@@ -89,6 +89,8 @@ test("emits the production brand assets", async () => {
     "../dist/client/fonts/space-grotesk-latin-var.woff2",
     "../dist/client/samples/repair-shop/index.html",
     "../dist/client/samples/repair-shop/preview.webp",
+    "../dist/client/mariah/home.webp",
+    "../dist/client/mariah/work.webp",
     "../dist/client/questbound/old-road.webp",
     "../dist/client/questbound/exploration.webp",
   ];
