@@ -52,7 +52,7 @@ export function SiteNav({ home = false }: { home?: boolean }) {
   );
 }
 
-type FooterProps = { title?: string; text?: string; action?: string; email?: string; link?: { href: string; label: string } };
+type FooterProps = { title?: string; text?: string; action?: string; email?: string; link?: { href: string; label: string }; privacy?: boolean };
 
 export function SiteFooter({
   title = "Let's build something useful.",
@@ -60,6 +60,7 @@ export function SiteFooter({
   action,
   email = contact.email,
   link,
+  privacy = false,
 }: FooterProps) {
   return (
     <footer className="site-footer" id="contact">
@@ -78,6 +79,7 @@ export function SiteFooter({
             </>
           )}
         </div>
+        {privacy && <p className="footer-legal"><a href="/privacy/">Privacy</a></p>}
       </div>
     </footer>
   );

@@ -160,6 +160,7 @@ export default function LocalBusinesses() {
         action="Email me about a website"
         email={email}
         link={{ href: `${portfolio}/`, label: "See my full portfolio" }}
+        privacy
       />
     </main>
   );
