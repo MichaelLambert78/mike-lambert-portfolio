@@ -39,7 +39,7 @@ function toStatic(html) {
   // Keep the explicitly marked GoatCounter script for privacy-friendly traffic
   // analytics while stripping the framework runtime.
   return html
-    .replace(/<script(?![^>]*data-goatcounter)[^>]*>[\s\S]*?<\/script>/g, "")
+    .replace(/<script(?![^>]*data-(?:goatcounter|contact-form-script))[^>]*>[\s\S]*?<\/script>/g, "")
     .replace(/<link rel="modulepreload"[^>]*>/g, "")
     .replace(/ data-rsc-[a-z-]+="[^"]*"/g, "")
     .replace(/ data-precedence="[^"]*"/g, "");
@@ -81,6 +81,7 @@ try {
   // Count visits separately from the portfolio's own home page.
   const localPage = toStatic(await localResponse.text())
     .replace("data-goatcounter=", `data-goatcounter-settings='{"path":"/northcounty/"}' data-goatcounter=`);
+  if (!localPage.includes('src="/contact-form.js"')) throw new Error("The contact form's script is missing");
   if (!localPage.includes("/samples/repair-shop/")) throw new Error("Local business page export verification failed");
 
   const privacyResponse = await fetch(`${origin}/privacy`);

@@ -5,7 +5,7 @@
 #   bash deploy/setup-northcounty.sh --dry-run   # only looks
 #   bash deploy/setup-northcounty.sh
 #
-# Run once, after adding the domain to the Cloudflare Tunnel. Uses the same
+# Run after adding the domain to the Cloudflare Tunnel, and again when the nginx file changes. Uses the same
 # .env.deploy settings as deploy-portfolio.sh. It adds one nginx file, checks
 # the config, reloads nginx, and removes the file again if the portfolio no
 # longer answers exactly as before. No site files are changed.
@@ -37,13 +37,30 @@ WEBROOT=$(setting PORTFOLIO_WEBROOT); WEBROOT="${WEBROOT:-/var/www/portfolio}"
 [[ "$CT" =~ ^[0-9]+$ ]] || fail "PORTFOLIO_CT is not set to a container number in .env.deploy"
 [[ "$WEBROOT" =~ ^/[A-Za-z0-9._/-]+$ && "$WEBROOT" != "/" ]] || fail "PORTFOLIO_WEBROOT looks wrong"
 
-CONF=$(sed "s|/var/www/portfolio|${WEBROOT%/}|g" "$DIR/northcountywebsites.nginx.conf" | base64 | tr -d '\n')
+# The contact form needs n8n's home network address. Without it, that part is left out.
+N8N=$(setting PORTFOLIO_N8N); N8N="${N8N%/}"
+if [[ -z "$N8N" && -t 0 ]]; then
+  read -rp "n8n address as in your browser, such as http://10.0.0.5:5678 (Enter to leave out the contact form): " N8N
+  N8N="${N8N%/}"; SAVE_N8N=1
+fi
+if [[ -n "$N8N" ]]; then
+  [[ "$N8N" =~ ^https?://[A-Za-z0-9.-]+(:[0-9]+)?$ ]] || fail "the n8n address should look like http://10.0.0.5:5678"
+  if [[ "${SAVE_N8N:-}" == 1 ]]; then
+    [[ ! -s "$ENV_FILE" || -z "$(tail -c1 "$ENV_FILE")" ]] || echo >>"$ENV_FILE"
+    echo "PORTFOLIO_N8N=$N8N" >>"$ENV_FILE"; echo "Saved in .env.deploy."
+  fi
+  FORM=(-e "s|@N8N@|$N8N|g")
+else
+  FORM=(-e '/# contact-form start/,/# contact-form end/d')
+fi
+
+CONF=$(sed "${FORM[@]}" -e "s|/var/www/portfolio|${WEBROOT%/}|g" "$DIR/northcountywebsites.nginx.conf" | base64 | tr -d '\n')
 
 printf '\n==> %s\n' "Setting up $DOMAIN in container $CT$([[ $DRY == 1 ]] && echo ' (dry run: only looking)')"
 ssh -o ConnectTimeout=15 -o ServerAliveInterval=15 -o ServerAliveCountMax=4 "$PROXMOX" \
-  "pct exec $CT -- bash -s -- $CONF $DRY" <<'REMOTE' || fail "the setup did not finish (see above)."
+  "pct exec $CT -- bash -s -- $CONF $DRY ${N8N:-none}" <<'REMOTE' || fail "the setup did not finish (see above)."
 set -u
-conf=$1; dry=$2
+conf=$1; dry=$2; n8n=$3
 file=/etc/nginx/conf.d/northcountywebsites.conf
 ask() {   # ask <host> <path>: the page nginx gives for that host, without headers
   exec 3<>/dev/tcp/127.0.0.1/80 || return 1
@@ -60,6 +77,13 @@ nginx -T 2>/dev/null | grep -Eq '^[[:space:]]*listen[[:space:]]+([0-9.]+:)?80[[:
 before=$(ask projects.waffle-cloud.com / | md5sum)
 [ "$(ask projects.waffle-cloud.com / | grep -c 'Mike Lambert')" -gt 0 ] || { echo "the portfolio is not answering on port 80."; exit 1; }
 echo "The portfolio answers, and nginx loads conf.d."
+if [ "$n8n" != none ]; then
+  hostport=${n8n#*://}; port=${hostport##*:}
+  case "$hostport" in *:*) ;; *) case "$n8n" in https:*) port=443 ;; *) port=80 ;; esac ;; esac
+  timeout 5 bash -c "</dev/tcp/${hostport%%:*}/$port" 2>/dev/null \
+    || { echo "this container cannot reach n8n at $n8n. Nothing was changed."; exit 1; }
+  echo "This container can reach n8n."
+fi
 if [ "$dry" = 1 ]; then
   if [ -e "$file" ]; then echo "Would replace $file and reload nginx."; else echo "Would add $file and reload nginx."; fi
   exit 0
@@ -96,5 +120,11 @@ else ok=no; echo "https://$DOMAIN: NOT reaching this server yet"; fi
 where=$(curl -sS -o /dev/null -w '%{redirect_url}' --max-time 20 "https://www.$DOMAIN/" 2>/dev/null || true)
 if [[ "$where" == "https://$DOMAIN/" ]]; then echo "https://www.$DOMAIN: OK, forwards to $DOMAIN"
 else ok=no; echo "https://www.$DOMAIN: NOT forwarding yet"; fi
+if [[ -n "$N8N" ]]; then
+  # An empty message is refused by the workflow itself (422), so nothing is saved.
+  code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 -H "Origin: https://$DOMAIN" -H 'Content-Type: application/json' -d '{}' "https://$DOMAIN/contact/send" 2>/dev/null || true)
+  if [[ "$code" == 422 ]]; then echo "Contact form: OK, n8n answers"
+  else ok=no; echo "Contact form: NOT ready (answer $code). Is the \"Website contact form\" workflow published in n8n?"; fi
+fi
 if [[ $ok == yes ]]; then printf '\n==> Done. The domain is ready for the deploy.\n'
-else printf '\n==> The server is ready, but wait with the deploy until both addresses say OK.\nCheck the Cloudflare Tunnel entries, give them a few minutes, and run this again.\n'; exit 2; fi
+else printf '\n==> The server is ready, but wait with the deploy until every line above says OK.\nFix what it names, give it a few minutes, and run this again.\n'; exit 2; fi

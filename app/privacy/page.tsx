@@ -42,7 +42,7 @@ export default function Privacy() {
 
         <h2>When you visit</h2>
         <p>
-          This site has no accounts, contact forms or ads. I count visits with a tool I run myself. It records the page, the site
+          This site has no accounts or ads. I count visits with a tool I run myself. It records the page, the site
           you came from, your browser, device type, screen size, language and approximate location. It doesn&apos;t
           save your IP address or use cookies.
         </p>
@@ -56,10 +56,14 @@ export default function Privacy() {
           signal.
         </p>
 
-        <h2>When you email me</h2>
+        <h2>When you write to me</h2>
         <p>
-          I receive your email address and whatever you write. My email is hosted by Google. I use your message to
-          reply and to do the work you ask for, and I may keep notes about our conversation.
+          If you use the contact form, I receive your name, business name, email address and message. They&apos;re
+          saved in my contact list, and I get a copy as an alert through Discord, a messaging service. If you email me,
+          I receive your address and whatever you write. My email is hosted by Google.
+        </p>
+        <p>
+          I use your message to reply and to do the work you ask for, and I may keep notes about our conversation.
         </p>
 
         <h2>If I email you first</h2>
@@ -80,9 +84,9 @@ export default function Privacy() {
 
         <h2>Where it&apos;s kept and who sees it</h2>
         <p>
-          Invoices, contact notes and bookkeeping records are on systems I run myself. Google, Stripe and Cloudflare
-          handle information as described above. I also get reminders through a messaging service, and those can include
-          a business name.
+          Invoices, contact notes and bookkeeping records are on systems I run myself. Google, Stripe,
+          Cloudflare and Discord handle information as described above. I also get reminders through Discord, and those
+          can include a business name.
         </p>
         <p>
           I don&apos;t sell your information or share it for advertising. I would share it if the law required me to,

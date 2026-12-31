@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowIcon, localSite, Preview, SiteFooter } from "../site";
+import { ArrowIcon, localSite, Preview } from "../site";
 
 // The export publishes this page as the home page of northcountywebsites.com,
 // with /samples/repair-shop/ beside it. Links to the portfolio are absolute on purpose.
@@ -43,7 +43,7 @@ export default function LocalBusinesses() {
             one clear page with what you do, when you&apos;re open and how to reach you.
           </p>
           <div className="hero-actions">
-            <a className="pill dark" href={email}>Email me about a website</a>
+            <a className="pill dark" href="#contact">Ask about a website</a>
             <a className="pill outline" href="/samples/repair-shop/">Open the sample</a>
           </div>
         </div>
@@ -102,7 +102,7 @@ export default function LocalBusinesses() {
         <div className="section-head"><h2>How it works</h2></div>
         <ol className="steps">
           <li>
-            <h3>Send me an email</h3>
+            <h3>Send me a message</h3>
             <p>Tell me your business name and what you do. A few lines is plenty.</p>
           </li>
           <li>
@@ -154,14 +154,53 @@ export default function LocalBusinesses() {
         </div>
       </section>
 
-      <SiteFooter
-        title="Want to see one with your name on it?"
-        text={`Send your business name to ${address} and I'll take it from there.`}
-        action="Email me about a website"
-        email={email}
-        link={{ href: `${portfolio}/`, label: "See my full portfolio" }}
-        privacy
-      />
+      <section className="wrap section contact" id="contact">
+        <div>
+          <h2>Want to see one with your name on it?</h2>
+          <p>Tell me about your business and I&apos;ll take it from there.</p>
+          <p>
+            Prefer email? Write to <a href={email}>{address}</a>.
+          </p>
+        </div>
+        <form className="contact-form" method="post" action="/contact/send" data-contact-form data-email={address}>
+          <label>
+            Your name
+            <input name="name" autoComplete="name" maxLength={100} required />
+          </label>
+          <label>
+            Business name
+            <input name="business" autoComplete="organization" maxLength={150} required />
+          </label>
+          <label>
+            Email
+            <input name="email" type="email" autoComplete="email" maxLength={200} required />
+          </label>
+          <label>
+            Message
+            <textarea name="message" rows={5} maxLength={4000} required />
+          </label>
+          {/* People never see this box. Programs that fill in every box give themselves away. */}
+          <div className="form-trap" aria-hidden="true">
+            <label>
+              Leave this empty
+              <input name="fax_extension" tabIndex={-1} autoComplete="off" />
+            </label>
+          </div>
+          <button className="pill dark" type="submit">Send message</button>
+          <p className="form-status" data-form-status role="status" tabIndex={-1} />
+          <p className="form-note">
+            I&apos;ll only use this to reply and to do the work you ask for. <a href="/privacy/">Privacy</a>
+          </p>
+        </form>
+        <script data-contact-form-script defer src="/contact-form.js" />
+      </section>
+
+      <footer className="site-footer local-footer">
+        <div className="wrap">
+          <a href={`${portfolio}/`}>See my full portfolio</a>
+          <a href="/privacy/">Privacy</a>
+        </div>
+      </footer>
     </main>
   );
 }
