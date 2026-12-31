@@ -54,7 +54,7 @@ if [[ -f "$ENV_FILE" ]]; then
     lineno=$((lineno + 1))
     line="${line%$'\r'}"
     [[ "$line" =~ ^[[:space:]]*(#|$) ]] && continue
-    if [[ "$line" =~ ^[[:space:]]*(PORTFOLIO_[A-Z_]+)[[:space:]]*=[[:space:]]*(.*)$ ]]; then
+    if [[ "$line" =~ ^[[:space:]]*(PORTFOLIO_[A-Z0-9_]+)[[:space:]]*=[[:space:]]*(.*)$ ]]; then
       key="${BASH_REMATCH[1]}"; val="${BASH_REMATCH[2]}"
       val="${val%"${val##*[![:space:]]}"}"
       if [[ "$val" =~ ^\"(.*)\"$ || "$val" =~ ^\'(.*)\'$ ]]; then val="${BASH_REMATCH[1]}"; fi
