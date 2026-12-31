@@ -5,7 +5,7 @@ import { ArrowIcon, localSite, Preview } from "../site";
 // with /samples/repair-shop/ beside it. Links to the portfolio are absolute on purpose.
 const portfolio = "https://projects.waffle-cloud.com";
 
-const title = "Websites for local businesses — Mike Lambert";
+const title = "Websites for local businesses — North County Websites";
 const description =
   "Simple websites for shops and small businesses in Escondido, San Marcos and nearby, from $300.";
 
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: localSite },
-  openGraph: { title, description, type: "website", url: localSite },
+  openGraph: { title, description, type: "website", siteName: "North County Websites", url: localSite },
 };
 
 const address = "mike@northcountywebsites.com";
@@ -23,9 +23,9 @@ export default function LocalBusinesses() {
   return (
     <main id="top">
       <nav className="site-nav" aria-label="Primary navigation">
-        <a className="brand" href="#top" aria-label="Mike Lambert, top of page">
+        <a className="brand" href="#top" aria-label="North County Websites, top of page">
           <img src="/brand/ml-logo-192.png" alt="" width={36} height={36} />
-          <span>Mike Lambert</span>
+          <span>North County Websites</span>
         </a>
         <div className="nav-links">
           <a href="#prices">Prices</a>
