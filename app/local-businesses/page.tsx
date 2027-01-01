@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { ArrowIcon, localSite, Preview } from "../site";
+import { preload } from "react-dom";
+import { localSite, Preview } from "../site";
+import "./local.css";
 
 // The export publishes this page as the home page of northcountywebsites.com,
 // with /samples/repair-shop/ beside it. Links to the portfolio are absolute on purpose.
@@ -19,56 +21,85 @@ export const metadata: Metadata = {
 const address = "mike@northcountywebsites.com";
 const email = `mailto:${address}?subject=${encodeURIComponent("A website for my business")}`;
 
+const services = ["Brakes", "Oil changes", "Check engine light", "Air conditioning"];
+
 export default function LocalBusinesses() {
+  preload("/fonts/archivo-latin-var.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+
   return (
-    <main id="top">
-      <nav className="site-nav" aria-label="Primary navigation">
-        <a className="brand" href="#top" aria-label="North County Websites, top of page">
-          <img src="/brand/ml-logo-192.png" alt="" width={36} height={36} />
-          <span>North County Websites</span>
-        </a>
-        <div className="nav-links">
+    <main id="top" className="lb">
+      <div className="lb-top">
+        <nav className="lb-w lb-nav" aria-label="Primary navigation">
+          <a className="lb-brand" href="#top" aria-label="North County Websites, top of page">
+            <img src="/brand/ml-logo-192.png" alt="" width={40} height={40} />
+            <span>North County Websites</span>
+          </a>
           <a href="#prices">Prices</a>
           <a href="#sites">Sites I&apos;ve built</a>
-          <a className="pill dark" href="#contact">Contact</a>
-        </div>
-      </nav>
+          <a href="#contact">Contact</a>
+        </nav>
 
-      <header className="wrap local-hero">
-        <div>
-          <p className="kicker">Escondido, San Marcos and nearby</p>
-          <h1>A simple website for your local business</h1>
-          <p className="lede">
-            When a friend recommends you, people look you up first. I&apos;m Mike Lambert, and I&apos;ll give them
-            one clear page with what you do, when you&apos;re open and how to reach you.
-          </p>
-          <div className="hero-actions">
-            <a className="pill dark" href="#contact">Ask about a website</a>
-            <a className="pill outline" href="/samples/repair-shop/">Open the sample</a>
+        <header className="lb-w lb-hero">
+          <div className="lb-say">
+            <h1>A simple website for your local business</h1>
+            <p>
+              When a friend recommends you, people look you up first. I&apos;m Mike Lambert, and I&apos;ll give them
+              one clear page with what you do, when you&apos;re open and how to reach you.
+            </p>
+            {/* public/name-preview.js puts the name on the page beside this as it's typed. */}
+            <form className="lb-try" data-name-preview action="#contact">
+              <label>
+                <span>Try it with your business name</span>
+                <input type="text" name="try_name" maxLength={60} autoComplete="off" placeholder="Your business name" />
+              </label>
+              <fieldset>
+                <legend>What kind of business?</legend>
+                <div className="lb-kinds">
+                  <label><input type="radio" name="try_kind" value="repair" defaultChecked />Auto repair</label>
+                  <label><input type="radio" name="try_kind" value="salon" />Hair salon</label>
+                  <label><input type="radio" name="try_kind" value="food" />Restaurant</label>
+                  <label><input type="radio" name="try_kind" value="other" />Something else</label>
+                </div>
+              </fieldset>
+              <div><button className="lb-btn" type="submit">Ask about a website</button></div>
+            </form>
           </div>
-        </div>
-        <figure className="sample-shot">
-          <a href="/samples/repair-shop/">
-            <img
-              src="/samples/repair-shop/preview.webp"
-              width={1200}
-              height={900}
-              alt="Sample website for a made-up repair shop, with a large call button"
-            />
-          </a>
-          <figcaption>A sample page for a made-up repair shop. <a href="/samples/repair-shop/">Try it yourself</a></figcaption>
-        </figure>
-      </header>
 
-      <section className="wrap section" id="prices">
-        <div className="section-head">
+          <div className="lb-page" data-preview-page data-kind="repair">
+            <p className="lb-page-url" data-part="url">yourbusinessname.com</p>
+            <div className="lb-page-top">
+              <p className="big" data-part="name">Your Business Name</p>
+              <p className="lb-page-line" data-part="line">Auto repair in Escondido</p>
+              <p className="lb-page-call">Call (760) 555-0142</p>
+            </div>
+            <ul>{services.map((service) => <li key={service}>{service}</li>)}</ul>
+            <div className="lb-page-foot">
+              <span data-part="hours">Open today until 5:30 pm</span>
+              <span>Get directions</span>
+            </div>
+          </div>
+        </header>
+      </div>
+
+      <div className="lb-w lb-below">
+        <p>
+          That&apos;s a quick example with made-up details. For a full page,{" "}
+          <a href="/samples/repair-shop/">open the sample repair shop</a>.
+        </p>
+      </div>
+
+      <section className="lb-w lb-sec lb-cost" id="prices">
+        <div>
           <h2>What it costs</h2>
           <p>You&apos;ll have the full price in writing before I start.</p>
         </div>
-        <div className="offers">
-          <div className="offer">
-            <h3>Your first website</h3>
-            <p className="price">$300 <small>then $39 a month for hosting and small edits</small></p>
+        <div>
+          <div className="lb-deal">
+            <div>
+              <h3>Your first website</h3>
+              <p className="lb-price">$300</p>
+              <small>then $39 a month for hosting and small edits</small>
+            </div>
             <ul>
               <li>One page with your services, hours and service area</li>
               <li>Your photos and a few of your reviews</li>
@@ -76,18 +107,24 @@ export default function LocalBusinesses() {
               <li>A web address registered in your name</li>
             </ul>
           </div>
-          <div className="offer">
-            <h3>A better version of your site</h3>
-            <p className="price">From $500 <small>optional care for $99 a month</small></p>
+          <div className="lb-deal">
+            <div>
+              <h3>A better version of your site</h3>
+              <p className="lb-price">From $500</p>
+              <small>optional care for $99 a month</small>
+            </div>
             <ul>
               <li>$500 for a new home page that works well on phones</li>
               <li>From $1,800 for a full site of up to five pages</li>
               <li>Care covers updates, backups, a monthly check and two small changes</li>
             </ul>
           </div>
-          <div className="offer">
-            <h3>Keep track of inquiries</h3>
-            <p className="price">$400 <small>then $30 a month</small></p>
+          <div className="lb-deal">
+            <div>
+              <h3>Keep track of inquiries</h3>
+              <p className="lb-price">$400</p>
+              <small>then $30 a month</small>
+            </div>
             <ul>
               <li>Every message from your contact form saved in one list</li>
               <li>An email alert when a new one arrives</li>
@@ -98,105 +135,103 @@ export default function LocalBusinesses() {
         </div>
       </section>
 
-      <section className="wrap section">
-        <div className="section-head"><h2>How it works</h2></div>
-        <ol className="steps">
-          <li>
-            <h3>Send me a message</h3>
-            <p>Tell me your business name and what you do. A few lines is plenty.</p>
-          </li>
-          <li>
-            <h3>See a page with your name on it</h3>
-            <p>I&apos;ll make a first version from your public listing, so you can judge the real thing.</p>
-          </li>
-          <li>
-            <h3>Go live when you&apos;re happy</h3>
-            <p>If you want it, you pay half up front. I finish the page, set up the hosting and put it online.</p>
-          </li>
-        </ol>
-      </section>
-
-      <section className="wrap section" id="sites">
-        <div className="section-head">
-          <h2>Sites I&apos;ve built</h2>
-        </div>
-        <div className="work-grid">
-          <a className="work-card" href={`${portfolio}/work/gala-productions/`}>
-            <div className="work-visual"><Preview kind="gala-final" /></div>
-            <div className="work-meta"><h3>Gala Productions</h3><span>Event production company</span></div>
+      <section className="lb-w lb-sec" id="sites">
+        <h2>Sites I&apos;ve built</h2>
+        <div className="lb-work">
+          <a href={`${portfolio}/work/gala-productions/`}>
+            <Preview kind="gala-final" />
+            <h3>Gala Productions, event production</h3>
             <p>A full website with venue pages and service galleries the client can update.</p>
-            <span className="read-more">See the project <ArrowIcon /></span>
+            <p className="lb-more">See the project</p>
           </a>
-          <a className="work-card" href={`${portfolio}/work/mariah-films/`}>
-            <div className="work-visual"><Preview kind="mariah-home" /></div>
-            <div className="work-meta"><h3>Mariah Films</h3><span>Photography and video business</span></div>
+          <a href={`${portfolio}/work/mariah-films/`}>
+            <Preview kind="mariah-home" />
+            <h3>Mariah Films, photography and video</h3>
             <p>A website that saves every inquiry in one list and alerts the owner.</p>
-            <span className="read-more">See the project <ArrowIcon /></span>
+            <p className="lb-more">See the project</p>
           </a>
         </div>
       </section>
 
-      <section className="wrap section">
-        <div className="section-head"><h2>Common questions</h2></div>
-        <div className="answers">
-          <div>
-            <h3>Who owns the web address?</h3>
-            <p>You do. I register it in your name.</p>
-          </div>
-          <div>
-            <h3>What do you need from me?</h3>
-            <p>Your services, hours and a few photos. I&apos;ll write the page and check the details with you.</p>
-          </div>
-          <div>
-            <h3>How do I change something later?</h3>
-            <p>Email me. Small edits are part of the monthly price for a first website.</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="wrap section contact" id="contact">
+      <section className="lb-w lb-sec lb-how">
         <div>
-          <h2>Want to see one with your name on it?</h2>
-          <p>Tell me about your business and I&apos;ll take it from there.</p>
-          <p>
-            Prefer email? Write to <a href={email}>{address}</a>.
-          </p>
+          <h2>How it works</h2>
+          <ol>
+            <li>
+              <h3>Send me a message</h3>
+              <p>Tell me your business name and what you do. A few lines is plenty.</p>
+            </li>
+            <li>
+              <h3>See a page with your name on it</h3>
+              <p>I&apos;ll make a first version from your public listing, so you can judge the real thing.</p>
+            </li>
+            <li>
+              <h3>Go live when you&apos;re happy</h3>
+              <p>If you want it, you pay half up front. I finish the page, set up the hosting and put it online.</p>
+            </li>
+          </ol>
         </div>
-        <form className="contact-form" method="post" action="/contact/send" data-contact-form data-email={address}>
-          <label>
-            Your name
-            <input name="name" autoComplete="name" maxLength={100} required />
-          </label>
-          <label>
-            Business name
-            <input name="business" autoComplete="organization" maxLength={150} required />
-          </label>
-          <label>
-            Email
-            <input name="email" type="email" autoComplete="email" maxLength={200} required />
-          </label>
-          <label>
-            Message
-            <textarea name="message" rows={5} maxLength={4000} required />
-          </label>
-          {/* People never see this box. Programs that fill in every box give themselves away. */}
-          <div className="form-trap" aria-hidden="true">
-            <label>
-              Leave this empty
-              <input name="fax_extension" tabIndex={-1} autoComplete="off" />
-            </label>
-          </div>
-          <button className="pill dark" type="submit">Send message</button>
-          <p className="form-status" data-form-status role="status" tabIndex={-1} />
-          <p className="form-note">
-            I&apos;ll only use this to reply and to do the work you ask for. <a href="/privacy/">Privacy</a>
-          </p>
-        </form>
-        <script data-contact-form-script defer src="/contact-form.js" />
+        <div>
+          <h2>Common questions</h2>
+          <dl>
+            <dt>Who owns the web address?</dt>
+            <dd>You do. I register it in your name.</dd>
+            <dt>What do you need from me?</dt>
+            <dd>Your services, hours and a few photos. I&apos;ll write the page and check the details with you.</dd>
+            <dt>How do I change something later?</dt>
+            <dd>Email me. Small edits are part of the monthly price for a first website.</dd>
+            <dt>Where do you work?</dt>
+            <dd>Escondido, San Marcos and nearby.</dd>
+          </dl>
+        </div>
       </section>
 
-      <footer className="site-footer local-footer">
-        <div className="wrap">
+      <section className="lb-contact" id="contact">
+        <div className="lb-w">
+          <div>
+            <h2>Want to see one with your name on it?</h2>
+            <p>Tell me about your business and I&apos;ll take it from there.</p>
+            <p>
+              Prefer email? Write to <a href={email}>{address}</a>.
+            </p>
+          </div>
+          <form className="contact-form" method="post" action="/contact/send" data-contact-form data-email={address}>
+            <label>
+              Your name
+              <input name="name" autoComplete="name" maxLength={100} required />
+            </label>
+            <label>
+              Business name
+              <input name="business" autoComplete="organization" maxLength={150} required />
+            </label>
+            <label>
+              Email
+              <input name="email" type="email" autoComplete="email" maxLength={200} required />
+            </label>
+            <label>
+              Message
+              <textarea name="message" rows={5} maxLength={4000} required />
+            </label>
+            {/* People never see this box. Programs that fill in every box give themselves away. */}
+            <div className="form-trap" aria-hidden="true">
+              <label>
+                Leave this empty
+                <input name="fax_extension" tabIndex={-1} autoComplete="off" />
+              </label>
+            </div>
+            <button className="lb-btn" type="submit">Send message</button>
+            <p className="form-status" data-form-status role="status" tabIndex={-1} />
+            <p className="form-note">
+              I&apos;ll only use this to reply and to do the work you ask for. <a href="/privacy/">Privacy</a>
+            </p>
+          </form>
+        </div>
+        <script data-contact-form-script defer src="/contact-form.js" />
+        <script data-name-preview-script defer src="/name-preview.js" />
+      </section>
+
+      <footer className="lb-foot">
+        <div className="lb-w">
           <a href={`${portfolio}/`}>See my full portfolio</a>
           <a href="/privacy/">Privacy</a>
         </div>

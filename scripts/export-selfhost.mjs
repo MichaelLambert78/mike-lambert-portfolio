@@ -20,6 +20,10 @@ function redirectPage(target) {
 `;
 }
 
+// The local site has its own typeface, so the portfolio's fonts aren't fetched early there.
+const withoutPortfolioFonts = (html) =>
+  html.replace(/<link rel="preload" href="\/fonts\/(?:inter|space-grotesk)[^>]*>/g, "");
+
 const server = spawn(
   process.execPath,
   ["node_modules/vinext/dist/cli.js", "start", "--port", String(port), "--hostname", "127.0.0.1"],
@@ -39,7 +43,7 @@ function toStatic(html) {
   // Keep the explicitly marked GoatCounter script for privacy-friendly traffic
   // analytics while stripping the framework runtime.
   return html
-    .replace(/<script(?![^>]*data-(?:goatcounter|contact-form-script))[^>]*>[\s\S]*?<\/script>/g, "")
+    .replace(/<script(?![^>]*data-(?:goatcounter|contact-form-script|name-preview-script))[^>]*>[\s\S]*?<\/script>/g, "")
     .replace(/<link rel="modulepreload"[^>]*>/g, "")
     .replace(/ data-rsc-[a-z-]+="[^"]*"/g, "")
     .replace(/ data-precedence="[^"]*"/g, "");
@@ -79,14 +83,15 @@ try {
   const localResponse = await fetch(`${origin}/local-businesses`);
   if (!localResponse.ok) throw new Error(`/local-businesses/ returned ${localResponse.status}`);
   // Count visits separately from the portfolio's own home page.
-  const localPage = toStatic(await localResponse.text())
+  const localPage = withoutPortfolioFonts(toStatic(await localResponse.text()))
     .replace("data-goatcounter=", `data-goatcounter-settings='{"path":"/northcounty/"}' data-goatcounter=`);
   if (!localPage.includes('src="/contact-form.js"')) throw new Error("The contact form's script is missing");
+  if (!localPage.includes('src="/name-preview.js"')) throw new Error("The name preview's script is missing");
   if (!localPage.includes("/samples/repair-shop/")) throw new Error("Local business page export verification failed");
 
   const privacyResponse = await fetch(`${origin}/privacy`);
   if (!privacyResponse.ok) throw new Error(`/privacy/ returned ${privacyResponse.status}`);
-  const privacyPage = toStatic(await privacyResponse.text())
+  const privacyPage = withoutPortfolioFonts(toStatic(await privacyResponse.text()))
     .replace("data-goatcounter=", `data-goatcounter-settings='{"path":"/northcounty/privacy/"}' data-goatcounter=`);
   if (!localPage.includes('href="/privacy/"') || !privacyPage.includes("When you pay me")) {
     throw new Error("Privacy page export verification failed");
