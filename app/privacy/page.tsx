@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { localSite, SiteFooter } from "../site";
+import { localSite } from "../site";
+import "../local-businesses/local.css";
 
 // The export publishes this page as northcountywebsites.com/privacy/. It covers
 // that site only, so links home are absolute on purpose.
@@ -19,26 +20,26 @@ const email = `mailto:${address}?subject=${encodeURIComponent("A privacy questio
 
 export default function Privacy() {
   return (
-    <main id="top">
-      <nav className="site-nav" aria-label="Primary navigation">
-        <a className="brand" href={localSite} aria-label="North County Websites, home page">
-          <img src="/brand/ml-logo-192.png" alt="" width={36} height={36} />
-          <span>North County Websites</span>
-        </a>
-        <div className="nav-links">
+    <main id="top" className="lb">
+      <div className="lb-top">
+        <nav className="lb-w lb-nav" aria-label="Primary navigation">
+          <a className="lb-brand" href={localSite} aria-label="North County Websites, home page">
+            <img src="/brand/ml-logo-192.png" alt="" width={40} height={40} />
+            <span>North County Websites</span>
+          </a>
           <a href={`${localSite}#prices`}>Prices</a>
           <a href={`${localSite}#sites`}>Sites I&apos;ve built</a>
-          <a className="pill dark" href="#contact">Contact</a>
-        </div>
-      </nav>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
 
-      <article className="wrap policy">
+      <article className="lb-w lb-policy">
         <h1>Privacy</h1>
-        <p className="lede">
+        <p>
           I&apos;m Mike Lambert, and I run North County Websites. This page explains what information I receive when
           you visit this site, email me or pay me, and what I do with it.
         </p>
-        <p className="policy-date">Effective December 31, 2026</p>
+        <p>Effective December 31, 2026</p>
 
         <h2>When you visit</h2>
         <p>
@@ -104,14 +105,21 @@ export default function Privacy() {
         <p>If I change how I handle information, I&apos;ll update this page and the date at the top.</p>
       </article>
 
-      <SiteFooter
-        title="Have a question about this?"
-        text={`Write to ${address} and I'll answer it myself.`}
-        action="Email me"
-        email={email}
-        link={{ href: localSite, label: "Back to the home page" }}
-        privacy
-      />
+      <section className="lb-contact" id="contact">
+        <div className="lb-w">
+          <h2>Have a question about this?</h2>
+          <p>
+            Write to <a href={email}>{address}</a> and I&apos;ll answer it myself.
+          </p>
+        </div>
+      </section>
+
+      <footer className="lb-foot">
+        <div className="lb-w">
+          <a href={localSite}>Back to the home page</a>
+          <a href="/privacy/">Privacy</a>
+        </div>
+      </footer>
     </main>
   );
 }

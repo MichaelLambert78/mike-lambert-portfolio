@@ -79,6 +79,7 @@ test("renders the local business page", async () => {
   assert.match(html, /href="\/samples\/repair-shop\/"/);
   assert.match(html, /mailto:mike@northcountywebsites\.com\?subject=/);
   assert.match(html, /<form[^>]*action="\/contact\/send"/);
+  assert.match(html, /data-name-preview[\s\S]*data-preview-page[\s\S]*src="\/name-preview\.js"/);
   for (const field of ["name", "business", "email", "message"]) {
     assert.match(html, new RegExp(`<(input|textarea)(?=[^>]*required)[^>]*name="${field}"`), field);
   }
@@ -105,6 +106,9 @@ test("emits the production brand assets", async () => {
     "../dist/client/brand/ml-apple-touch-icon.png",
     "../dist/client/fonts/space-grotesk-latin-var.woff2",
     "../dist/client/contact-form.js",
+    "../dist/client/name-preview.js",
+    "../dist/client/fonts/archivo-latin-var.woff2",
+    "../dist/client/samples/repair-shop/spark-plug.webp",
     "../dist/client/samples/repair-shop/index.html",
     "../dist/client/samples/repair-shop/preview.webp",
     "../dist/client/mariah/home.webp",

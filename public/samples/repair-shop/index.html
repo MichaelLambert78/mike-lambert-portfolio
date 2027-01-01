@@ -12,61 +12,47 @@
 :root{--red:#c81e2b;--deep:#8d101b;--ink:#1c1414;--sun:#ffd23f;--pale:#f6f1ee}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:16px}
-body{margin:0;color-scheme:light;background:#fff;color:var(--ink);font:17px/1.55 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}
-h1{font-size:clamp(40px,6.4vw,68px)}h2{font-size:clamp(32px,4vw,44px)}h3{font-size:25px}
-p{margin:0;max-width:62ch}a{color:inherit}
-.w{max-width:1160px;margin:auto;padding-inline:max(16px,4vw)}
+body{margin:0;color-scheme:light;background:#fff;color:var(--ink);font:18px/1.55 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,.btn,.bar,nav b{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800}
+h1,h2,h3,p,dl,dd{margin:0}h1,h2,h3{line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(58px,10.4vw,148px);line-height:.9;letter-spacing:-.012em}h2{font-size:clamp(40px,5vw,64px)}
+p{max-width:60ch}a{color:inherit;text-underline-offset:4px}
+.w{max-width:1240px;margin:auto;padding-inline:max(20px,4vw)}
 .note{background:var(--ink);color:#fff;font-size:15px;padding-block:9px;text-align:center}.note p{margin:auto}
-header{background:var(--red);color:#fff;overflow:hidden}
-nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding-block:14px}
-nav b{font:800 27px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;margin-right:auto}
-nav a{text-decoration:none;font-weight:600;padding:10px 0}nav a:hover{text-decoration:underline}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:end;padding-top:36px}
-.hero>div{padding-bottom:52px;display:grid;gap:20px;justify-items:start;align-self:center}
-.hero svg{display:block;width:100%;height:auto}
-.btn{display:inline-block;background:var(--sun);color:var(--ink);font:800 28px/1 "Barlow Condensed","Arial Narrow",sans-serif;padding:18px 28px;border-radius:6px;text-decoration:none}
-.btn:hover{background:#ffe07a}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-section{padding-block:clamp(44px,6vw,76px)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 40px;margin-top:30px}
-.grid div{border-top:4px solid var(--red);padding-top:14px}
-.pale{background:var(--pale)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
-dl{margin:22px 0 0;display:grid;grid-template-columns:1fr auto}
-dt,dd{margin:0;padding:10px 0;border-bottom:1px solid #d8cdc8}dd{text-align:right;font-weight:600}
-.slot{margin-top:22px;border:2px dashed #b59f98;border-radius:6px;padding:26px;display:grid;gap:8px}
-.end{background:var(--deep);color:#fff}.end .w{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+header{background:var(--red);color:#fff}
+nav{display:flex;flex-wrap:wrap;gap:2px 26px;align-items:center;padding-block:18px}
+nav b{font-size:29px;line-height:1.1;margin-right:12px}
+nav a{text-decoration:none;font-weight:600;padding:9px 0}nav a:hover{text-decoration:underline}
+.hero h1{padding-top:34px}
+.plug{display:block;position:relative;width:min(1500px,112vw);height:auto;margin:14px 0 0 max(-6vw,calc(50vw - 830px))}
+.ask{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;padding-block:10px 56px}
+.ask p{font-size:21px;line-height:1.45;max-width:44ch}.ask div{display:grid;gap:8px}.ask div p{font-size:17px}
+.btn{display:inline-block;background:var(--sun);color:var(--ink);font-size:32px;line-height:1;padding:20px 28px;border-radius:4px;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#ffe07a}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}header :focus-visible,.end :focus-visible{outline-color:#fff}
+#services{padding-block:clamp(56px,7vw,104px)}
+.fix{margin-top:26px}
+.fix div{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:4px 40px;align-items:baseline;padding:15px 0;border-top:2px solid var(--ink)}
+.fix h3{font-size:clamp(30px,3.4vw,44px);color:var(--red)}
+.visit{background:var(--sun)}.visit .w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;padding-block:clamp(48px,6vw,84px)}
+.visit dl,.visit h2+p{margin-top:20px}.visit dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 32px;font-size:21px}dd{font-weight:600}
+.visit p+p{margin-top:14px}.visit h2+p{font-size:21px;font-weight:600}
+.say{padding-block:clamp(56px,7vw,104px);display:grid;gap:18px}
+.end{background:var(--deep);color:#fff}.end .w{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;padding-block:clamp(44px,5vw,72px)}
 footer{background:var(--ink);color:#e9dfdc;font-size:15px;padding-block:24px}
 .bar{display:none}
-@media(max-width:760px){nav b{flex:1 1 100%}.hero,.two{grid-template-columns:minmax(0,1fr)}.hero{gap:0}.hero>div{padding-bottom:28px}.grid{grid-template-columns:minmax(0,1fr)}
-body{padding-bottom:72px}.bar{display:block;position:fixed;inset:auto 0 0;background:var(--sun);color:var(--ink);text-align:center;font:800 25px/72px "Barlow Condensed","Arial Narrow",sans-serif;text-decoration:none;z-index:5}}
+@media(max-width:760px){body{font-size:17px;padding-bottom:72px}nav b{flex:1 1 100%}.hero h1{padding-top:18px}.plug{width:150vw;margin:20px 0 4px -38vw}.ask{padding-bottom:40px}.fix div,.visit .w{grid-template-columns:minmax(0,1fr)}.visit dl{gap:8px 20px;font-size:18px}
+.bar{display:block;position:fixed;inset:auto 0 0;background:var(--sun);color:var(--ink);text-align:center;font-size:25px;line-height:70px;border-top:2px solid var(--ink);text-decoration:none;z-index:5}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
 <div class="note"><p class="w">Sample page. Quail &amp; Wrench is a made-up shop, and its details are placeholders. <a href="/local-businesses/">See what a page like this costs</a></p></div>
-<header><div class="w">
-<nav><b>Quail &amp; Wrench Auto Repair</b><a href="#services">Services</a><a href="#hours">Hours</a><a href="#find">Find us</a></nav>
-<div class="hero"><div>
-<h1>Honest car repair in Escondido</h1>
-<p>Brakes, engines, smog repairs and regular service. We explain the problem and the price before we start.</p>
-<a class="btn" href="tel:+17605550142">Call (760) 555-0142</a>
-<p>Open Monday to Saturday from 8 am</p></div>
-<svg viewBox="0 0 640 440" role="img" aria-label="A yellow pickup truck on a lift in a garage bay">
-<path d="M20 440V96L320 14l300 82v344z" fill="#8d101b"/><path d="M64 440V132h512v308z" fill="#ffe9b8"/>
-<path d="M64 132h512v26H64zM64 164h512v10H64z" fill="#5f0a12"/>
-<circle cx="320" cy="262" r="98" fill="#ffd98a"/><path d="M64 340q90-62 176-26 96-58 190 4 74-34 146 4v118H64z" fill="#e9a35c"/>
-<path d="M64 400h512v40H64z" fill="#4b3a38"/>
-<path d="M92 176h20v224H92zM528 176h20v224h-20z" fill="#2c2222"/><path d="M92 176h7v224h-7zM528 176h7v224h-7z" fill="#5d4a48"/>
-<path d="M92 322h152v11H92zM396 322h152v11H396z" fill="#1c1414"/>
-<path d="M124 268q2-20 22-22l70-6 38-48q7-9 19-9h84q12 0 15 12l12 47h124q12 0 12 12v44q0 12-12 12H138q-14 0-14-14z" fill="#f4b81e"/>
-<path d="M124 286h396v12q0 12-12 12H138q-14 0-14-14z" fill="#c98a0c"/><path d="M384 242h124q12 0 12 12v4H388z" fill="#ffd860"/>
-<path d="M234 240l32-40q4-5 10-5h36v45zM322 195h32q8 0 10 8l9 37h-51z" fill="#7fb4bd"/><path d="M246 240l34-45h14l-34 45zM330 240v-45h8v45z" fill="#b9dbe0"/>
-<path d="M317 246v58" stroke="#a8720a" stroke-width="3"/><path d="M330 256h18" stroke="#1c1414" stroke-width="5" stroke-linecap="round"/>
-<path d="M124 258h14v18h-14z" fill="#fff6d6"/><path d="M510 258h10v20h-10z" fill="#c81e2b"/><path d="M116 294h30v10h-30zM500 294h28v10h-28z" fill="#d9d3d0"/>
-<g fill="#1c1414"><circle cx="196" cy="308" r="35"/><circle cx="442" cy="308" r="35"/></g><g fill="#d9d3d0"><circle cx="196" cy="308" r="17"/><circle cx="442" cy="308" r="17"/></g><g fill="#6b5a57"><circle cx="196" cy="308" r="6"/><circle cx="442" cy="308" r="6"/></g>
-<path d="M150 412h340v8H150z" fill="#2c2222"/>
-<path d="M430 356h84v52h-84z" fill="#c81e2b"/><path d="M430 372h84v3h-84zM430 390h84v3h-84z" fill="#7a0d17"/><path d="M452 356v-10h40v10" fill="none" stroke="#1c1414" stroke-width="5"/>
-</svg></div></div></header>
-<section id="services"><div class="w"><h2>What we fix</h2><div class="grid">
+<header>
+<nav class="w"><b>Quail &amp; Wrench Auto Repair</b><a href="#services">Services</a><a href="#hours">Hours</a><a href="#find">Find us</a></nav>
+<div class="w hero"><h1>Honest car repair in Escondido</h1></div>
+<div style="overflow:clip"><img class="plug" src="spark-plug.webp" srcset="spark-plug-small.webp 1000w, spark-plug.webp 1800w" sizes="(max-width:760px) 150vw, 112vw" width="1800" height="420" alt="A spark plug"></div>
+<div class="w ask"><div><a class="btn" href="tel:+17605550142">Call (760) 555-0142</a><p>Open Monday to Saturday from 8 am</p></div>
+<p>Brakes, engines, smog repairs and regular service. We explain the problem and the price before we start.</p></div>
+</header>
+<section id="services"><div class="w"><h2>What we fix</h2><div class="fix">
 <div><h3>Brakes</h3><p>Pads, rotors, lines and anti-lock faults.</p></div>
 <div><h3>Engine and check engine light</h3><p>We read the code, find the cause and show you what we found.</p></div>
 <div><h3>Smog repairs</h3><p>Failed a smog test? Bring the report and we’ll work through it.</p></div>
@@ -74,11 +60,11 @@ body{padding-bottom:72px}.bar{display:block;position:fixed;inset:auto 0 0;backgr
 <div><h3>Heating and cooling</h3><p>Air conditioning that blows warm, leaks and overheating.</p></div>
 <div><h3>Steering and suspension</h3><p>Shocks, struts and that knocking noise over bumps.</p></div>
 </div></div></section>
-<section class="pale"><div class="w two">
+<section class="visit"><div class="w">
 <div id="hours"><h2>Hours</h2><dl><dt>Monday to Friday</dt><dd>8 am to 5:30 pm</dd><dt>Saturday</dt><dd>8 am to 1 pm</dd><dt>Sunday</dt><dd>Closed</dd></dl></div>
-<div id="find"><h2>Find us</h2><p style="margin-top:22px">123 Sample Street<br>Escondido, CA</p><p style="margin-top:14px">We look after drivers from Escondido, San Marcos and nearby. Your page would link to your address in Google Maps.</p></div>
+<div id="find"><h2>Find us</h2><p>123 Sample Street<br>Escondido, CA</p><p>We look after drivers from Escondido, San Marcos and nearby. Your page would link to your address in Google Maps.</p></div>
 </div></section>
-<section><div class="w"><h2>What customers say</h2><div class="slot"><h3>Your own Google reviews go here</h3><p>This shop isn’t real, so there are no reviews to show. On a real page, this space holds a few of the shop’s own, with a link to read the rest.</p></div></div></section>
+<section><div class="w say"><h2>What customers say</h2><p>Your own Google reviews go here. This shop isn’t real, so there are none to show. On a real page, this space holds a few of the shop’s own, with a link to read the rest.</p></div></section>
 <section class="end"><div class="w"><h2>Car making a noise? Give us a call.</h2><a class="btn" href="tel:+17605550142">(760) 555-0142</a></div></section>
 <footer><p class="w">Quail &amp; Wrench Auto Repair is fictional. This page is a design sample.</p></footer>
 <a class="bar" href="tel:+17605550142">Call (760) 555-0142</a>
