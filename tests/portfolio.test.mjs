@@ -111,6 +111,7 @@ test("emits the production brand assets", async () => {
     "../dist/client/fonts/space-grotesk-latin-var.woff2",
     "../dist/client/contact-form.js",
     "../dist/client/name-preview.js",
+    "../dist/client/stats.js",
     "../dist/client/fonts/archivo-latin-var.woff2",
     "../dist/client/samples/repair-shop/spark-plug.webp",
     "../dist/client/samples/repair-shop/index.html",

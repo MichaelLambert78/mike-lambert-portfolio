@@ -14,6 +14,9 @@
     status.focus();
   };
 
+  // public/stats.js counts messages sent, not what they say.
+  const report = (detail) => document.dispatchEvent(new CustomEvent("contact-form", { detail }));
+
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (button.disabled) return;
@@ -31,8 +34,10 @@
       const result = await response.json();
       if (!response.ok || result.ok !== true) throw new Error("not saved");
       form.reset();
+      report("sent");
       show("good", `Thanks, ${data.name}. I have your message and I'll reply to ${data.email}.`);
     } catch {
+      report("failed");
       const link = document.createElement("a");
       const body = `${data.message}\n\n${data.name}\n${data.business}`;
       link.href = `mailto:${address}?subject=${encodeURIComponent(`Website for ${data.business}`)}&body=${encodeURIComponent(body)}`;
