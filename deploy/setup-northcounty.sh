@@ -54,13 +54,30 @@ else
   FORM=(-e '/# contact-form start/,/# contact-form end/d')
 fi
 
+# Same for the stats server, the address set_up_stats.sh printed.
+STATS=$(setting PORTFOLIO_STATS); STATS="${STATS%/}"
+if [[ -z "$STATS" && -t 0 ]]; then
+  read -rp "Stats address for the website, such as http://10.0.0.5:8090 (Enter to leave out visit counting): " STATS
+  STATS="${STATS%/}"; SAVE_STATS=1
+fi
+if [[ -n "$STATS" ]]; then
+  [[ "$STATS" =~ ^http://[A-Za-z0-9.-]+:[0-9]+$ ]] || fail "the stats address should look like http://10.0.0.5:8090"
+  if [[ "${SAVE_STATS:-}" == 1 ]]; then
+    [[ ! -s "$ENV_FILE" || -z "$(tail -c1 "$ENV_FILE")" ]] || echo >>"$ENV_FILE"
+    echo "PORTFOLIO_STATS=$STATS" >>"$ENV_FILE"; echo "Saved in .env.deploy."
+  fi
+  FORM+=(-e "s|@STATS@|$STATS|g")
+else
+  FORM+=(-e '/# stats start/,/# stats end/d')
+fi
+
 CONF=$(sed "${FORM[@]}" -e "s|/var/www/portfolio|${WEBROOT%/}|g" "$DIR/northcountywebsites.nginx.conf" | base64 | tr -d '\n')
 
 printf '\n==> %s\n' "Setting up $DOMAIN in container $CT$([[ $DRY == 1 ]] && echo ' (dry run: only looking)')"
 ssh -o ConnectTimeout=15 -o ServerAliveInterval=15 -o ServerAliveCountMax=4 "$PROXMOX" \
-  "pct exec $CT -- bash -s -- $CONF $DRY ${N8N:-none}" <<'REMOTE' || fail "the setup did not finish (see above)."
+  "pct exec $CT -- bash -s -- $CONF $DRY ${N8N:-none} ${STATS:-none}" <<'REMOTE' || fail "the setup did not finish (see above)."
 set -u
-conf=$1; dry=$2; n8n=$3
+conf=$1; dry=$2; n8n=$3; stats=$4
 file=/etc/nginx/conf.d/northcountywebsites.conf
 ask() {   # ask <host> <path>: the page nginx gives for that host, without headers
   exec 3<>/dev/tcp/127.0.0.1/80 || return 1
@@ -83,6 +100,12 @@ if [ "$n8n" != none ]; then
   timeout 5 bash -c "</dev/tcp/${hostport%%:*}/$port" 2>/dev/null \
     || { echo "this container cannot reach n8n at $n8n. Nothing was changed."; exit 1; }
   echo "This container can reach n8n."
+fi
+if [ "$stats" != none ]; then
+  hostport=${stats#*://}
+  timeout 5 bash -c "</dev/tcp/${hostport%%:*}/${hostport##*:}" 2>/dev/null \
+    || { echo "this container cannot reach the stats server at $stats. Nothing was changed."; exit 1; }
+  echo "This container can reach the stats server."
 fi
 if [ "$dry" = 1 ]; then
   if [ -e "$file" ]; then echo "Would replace $file and reload nginx."; else echo "Would add $file and reload nginx."; fi
@@ -125,6 +148,10 @@ if [[ -n "$N8N" ]]; then
   code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 -H "Origin: https://$DOMAIN" -H 'Content-Type: application/json' -d '{}' "https://$DOMAIN/contact/send" 2>/dev/null || true)
   if [[ "$code" == 422 ]]; then echo "Contact form: OK, n8n answers"
   else ok=no; echo "Contact form: NOT ready (answer $code). Is the \"Website contact form\" workflow published in n8n?"; fi
+fi
+if [[ -n "$STATS" ]]; then
+  if curl -fsS --max-time 20 "https://$DOMAIN/stats/status" 2>/dev/null | grep -q "stats"; then echo "Visit counting: OK"
+  else ok=no; echo "Visit counting: NOT answering yet"; fi
 fi
 if [[ $ok == yes ]]; then printf '\n==> Done. The domain is ready for the deploy.\n'
 else printf '\n==> The server is ready, but wait with the deploy until every line above says OK.\nFix what it names, give it a few minutes, and run this again.\n'; exit 2; fi

@@ -39,13 +39,19 @@ export default function Privacy() {
           I&apos;m Mike Lambert, and I run North County Websites. This page explains what information I receive when
           you visit this site, email me or pay me, and what I do with it.
         </p>
-        <p>Effective December 31, 2026</p>
+        <p>Effective January 2, 2027</p>
 
         <h2>When you visit</h2>
         <p>
-          This site has no accounts or ads. I count visits with a tool I run myself. It records the page, the site
-          you came from, your browser, device type, screen size, language and approximate location. It doesn&apos;t
-          save your IP address or use cookies.
+          This site has no accounts or ads. I count visits with a tool I run myself. It records the pages and sections
+          you look at, where you click, how far you scroll, how long you stay and how fast the page loads. It also
+          records the site or link you came from, your browser, device type, screen size, language and approximate
+          location, such as your city. It notes that a form was started or sent, but not what you type.
+        </p>
+        <p>
+          It doesn&apos;t save your IP address or use cookies. It can tell that two visits in the same month probably
+          came from the same browser, but not who you are. If you&apos;d rather not be counted,{" "}
+          <a href="/stats/off">turn counting off in this browser</a>. That choice is kept in a cookie.
         </p>
         <p>
           Cloudflare delivers and protects the site, so it handles technical details such as your IP address. It also
@@ -112,6 +118,7 @@ export default function Privacy() {
             Write to <a href={email}>{address}</a> and I&apos;ll answer it myself.
           </p>
         </div>
+        <script data-stats-script defer src="/stats.js" />
       </section>
 
       <footer className="lb-foot">

@@ -277,6 +277,7 @@ export default function LocalBusinesses() {
         </div>
         <script data-contact-form-script defer src="/contact-form.js" />
         <script data-name-preview-script defer src="/name-preview.js" />
+        <script data-stats-script defer src="/stats.js" />
       </section>
 
       <footer className="lb-foot">
