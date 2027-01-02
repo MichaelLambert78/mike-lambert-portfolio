@@ -43,7 +43,7 @@ function toStatic(html) {
   // Keep the explicitly marked GoatCounter script for privacy-friendly traffic
   // analytics while stripping the framework runtime.
   return html
-    .replace(/<script(?![^>]*data-(?:goatcounter|contact-form-script|name-preview-script))[^>]*>[\s\S]*?<\/script>/g, "")
+    .replace(/<script(?![^>]*data-(?:goatcounter|contact-form-script|name-preview-script|search-details))[^>]*>[\s\S]*?<\/script>/g, "")
     .replace(/<link rel="modulepreload"[^>]*>/g, "")
     .replace(/ data-rsc-[a-z-]+="[^"]*"/g, "")
     .replace(/ data-precedence="[^"]*"/g, "");
@@ -106,6 +106,19 @@ try {
   const sample = (await readFile(samplePath, "utf8")).replaceAll('href="/local-businesses/"', 'href="/"');
   if (sample.includes("/local-businesses/")) throw new Error("Sample page still links to the old path");
   await writeFile(samplePath, sample);
+
+  // Help search engines find the pages. The sample is left out because it's a made-up shop.
+  if (!localPage.includes('"@type":"WebSite"')) throw new Error("The search details are missing");
+  const localUrls = [localSite, `${localSite}privacy/`];
+  await writeFile(
+    new URL("sitemap.xml", localOutput),
+    `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${localUrls.map((url) => `  <url><loc>${url}</loc></url>`).join("\n")}
+</urlset>
+`,
+  );
+  await writeFile(new URL("robots.txt", localOutput), `User-agent: *\nAllow: /\n\nSitemap: ${localSite}sitemap.xml\n`);
 
   await mkdir(new URL("local-businesses/", output), { recursive: true });
   await writeFile(new URL("local-businesses/index.html", output), redirectPage(localSite));
