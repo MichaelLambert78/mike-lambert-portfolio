@@ -54,13 +54,12 @@ export default function Privacy() {
           <a href="/stats/off">turn counting off in this browser</a>. That choice is kept in a cookie.
         </p>
         <p>
-          Cloudflare delivers and protects the site, so it handles technical details such as your IP address. It also
-          measures visits and page speed for me without cookies. It may set a security cookie if it needs to check that
-          a visitor is a real person.
+          Cloudflare delivers and protects the site, so it handles technical details such as your IP address. It may
+          set a security cookie if it needs to check that a visitor is a real person.
         </p>
         <p>
-          Neither count follows you to other websites, so the site works the same if your browser sends a Do Not Track
-          signal.
+          My count doesn&apos;t follow you to other websites, so the site works the same if your browser sends a Do Not
+          Track signal.
         </p>
 
         <h2>When you write to me</h2>
