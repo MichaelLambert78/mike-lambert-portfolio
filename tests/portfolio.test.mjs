@@ -73,9 +73,13 @@ test("renders the local business page", async () => {
   const response = await renderPortfolio("/local-businesses");
   assert.equal(response.status, 200);
   const html = await response.text();
-  assert.match(html, /<title>Websites for local businesses — North County Websites<\/title>/);
+  assert.match(html, /<title>Website design in Escondido and San Marcos — North County Websites<\/title>/);
   assert.match(html, /\/mariah\/home-tall\.webp/);
   assert.doesNotMatch(html, /Sample data/);
+  assert.match(html, /id="testimonials"[\s\S]*I highly recommend him\.[\s\S]*James H\., President and COO, Gala Productions/);
+  const details = JSON.parse(html.match(/<script[^>]*data-search-details[^>]*>([\s\S]*?)<\/script>/)[1]);
+  assert.equal(details["@graph"][0].name, "North County Websites");
+  assert.doesNotMatch(JSON.stringify(details), /streetAddress/);
   assert.match(html, /href="\/samples\/repair-shop\/"/);
   assert.match(html, /mailto:mike@northcountywebsites\.com\?subject=/);
   assert.match(html, /<form[^>]*action="\/contact\/send"/);

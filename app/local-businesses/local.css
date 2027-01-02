@@ -88,6 +88,11 @@ body:has(.lb) { background: #fff; color-scheme: light; }
 .lb-work a:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
 .lb-work p { margin-top: 6px; color: var(--grey); }
 .lb-work p.lb-more { color: var(--rust); font-weight: 650; }
+.lb .lb-quote { margin: 0; }
+.lb .lb-quote + .lb-quote { margin-top: 40px; padding-top: 40px; border-top: 1px solid var(--rule); }
+.lb-quote blockquote { margin: 0; }
+.lb .lb-quote blockquote p { margin: 0; color: var(--char); font-size: clamp(27px, 3.3vw, 42px); font-weight: 650; letter-spacing: -0.015em; line-height: 1.22; text-wrap: pretty; }
+.lb .lb-quote figcaption { margin-top: 20px; color: var(--grey); }
 .lb-how { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px 96px; }
 .lb-how ol { margin: 32px 0 0; padding: 0; list-style: none; display: grid; gap: 30px; }
 .lb .lb-how li h3 { font-size: 27px; color: var(--rust); }

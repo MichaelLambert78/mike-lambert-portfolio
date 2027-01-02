@@ -7,9 +7,9 @@ import "./local.css";
 // with /samples/repair-shop/ beside it. Links to the portfolio are absolute on purpose.
 const portfolio = "https://projects.waffle-cloud.com";
 
-const title = "Websites for local businesses — North County Websites";
+const title = "Website design in Escondido and San Marcos — North County Websites";
 const description =
-  "Simple websites for shops and small businesses in Escondido, San Marcos and nearby, from $300.";
+  "Simple websites for shops and small businesses in Escondido, San Marcos and the rest of North County San Diego, from $300.";
 
 export const metadata: Metadata = {
   title,
@@ -18,8 +18,34 @@ export const metadata: Metadata = {
   openGraph: { title, description, type: "website", siteName: "North County Websites", url: localSite },
 };
 
+// Tells search engines the site's name and where the work is. No street address on purpose.
+const searchDetails = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", name: "North County Websites", url: localSite, publisher: { "@id": `${localSite}#business` } },
+    {
+      "@type": "Organization",
+      "@id": `${localSite}#business`,
+      name: "North County Websites",
+      url: localSite,
+      logo: `${localSite}brand/ml-logo-192.png`,
+      email: "mike@northcountywebsites.com",
+      founder: { "@type": "Person", name: "Mike Lambert", url: `${portfolio}/` },
+      areaServed: ["Escondido, CA", "San Marcos, CA", "North County San Diego, CA"],
+    },
+  ],
+};
+
 const address = "mike@northcountywebsites.com";
 const email = `mailto:${address}?subject=${encodeURIComponent("A website for my business")}`;
+
+// Word for word, and only with the client's OK. Each new one gets its own row.
+const testimonials = [
+  {
+    quote: "Mike has worked for us for years and is fast, reliable, and creative. I highly recommend him.",
+    from: "James H., President and COO, Gala Productions",
+  },
+];
 
 const services = ["Brakes", "Oil changes", "Check engine light", "Air conditioning"];
 
@@ -28,6 +54,11 @@ export default function LocalBusinesses() {
 
   return (
     <main id="top" className="lb">
+      <script
+        data-search-details
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(searchDetails) }}
+      />
       <div className="lb-top">
         <nav className="lb-w lb-nav" aria-label="Primary navigation">
           <a className="lb-brand" href="#top" aria-label="North County Websites, top of page">
@@ -43,8 +74,9 @@ export default function LocalBusinesses() {
           <div className="lb-say">
             <h1>A simple website for your local business</h1>
             <p>
-              When a friend recommends you, people look you up first. I&apos;m Mike Lambert, and I&apos;ll give them
-              one clear page with what you do, when you&apos;re open and how to reach you.
+              When a friend recommends you, people look you up first. I&apos;m Mike Lambert, and I build websites for
+              small businesses in Escondido, San Marcos and nearby: one clear page with what you do, when
+              you&apos;re open and how to reach you.
             </p>
             {/* public/name-preview.js puts the name on the page beside this as it's typed. */}
             <form className="lb-try" data-name-preview action="#contact">
@@ -153,6 +185,20 @@ export default function LocalBusinesses() {
         </div>
       </section>
 
+      <section className="lb-w lb-sec lb-cost" id="testimonials">
+        <h2>What clients say</h2>
+        <div>
+          {testimonials.map(({ quote, from }) => (
+            <figure className="lb-quote" key={from}>
+              <blockquote>
+                <p>&ldquo;{quote}&rdquo;</p>
+              </blockquote>
+              <figcaption>{from}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
       <section className="lb-w lb-sec lb-how">
         <div>
           <h2>How it works</h2>
@@ -177,11 +223,14 @@ export default function LocalBusinesses() {
             <dt>Who owns the web address?</dt>
             <dd>You do. I register it in your name.</dd>
             <dt>What do you need from me?</dt>
-            <dd>Your services, hours and a few photos. I&apos;ll write the page and check the details with you.</dd>
+            <dd>
+              Your services, hours and a few photos. No good photos? I have experience as a photographer, and I can
+              come by and take some. I&apos;ll write the page and check the details with you.
+            </dd>
             <dt>How do I change something later?</dt>
             <dd>Email me. Small edits are part of the monthly price for a first website.</dd>
             <dt>Where do you work?</dt>
-            <dd>Escondido, San Marcos and nearby.</dd>
+            <dd>Escondido, San Marcos and the rest of North County San Diego.</dd>
           </dl>
         </div>
       </section>
